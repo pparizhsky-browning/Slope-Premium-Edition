@@ -1,0 +1,791 @@
+Bundle : /workspaces/Slope-Premium-Edition/extracted/data/data.unity3d
+Objects: 2203
+GameObjects found: 135
+
+================================================================================
+GAMEOBJECTS
+================================================================================
+  pid=1       Text (1)
+  pid=2       Text (5)
+  pid=3       Canvas  <<<
+  pid=4       Text (3)
+  pid=5       clickArea  <<<
+  pid=6       Text (6)
+  pid=7       Image
+  pid=8       Text (4)
+  pid=9       Button  <<<
+  pid=10      Utils
+  pid=11      EventSystem
+  pid=12      Text (2)
+  pid=13      Text
+  pid=14      Main Camera
+  pid=15      Y8logo
+  pid=16      GameCenterManager
+  pid=17      Text
+  pid=18      Idnet
+  pid=19      ChasePos
+  pid=20      Text
+  pid=21      PromoScreen  <<<
+  pid=22      AndroidAppButton
+  pid=23      Text
+  pid=24      Game Name
+  pid=25      GameInfoTextScreen
+  pid=26      t_fallOutZone
+  pid=27      Trail
+  pid=28      ControlManager
+  pid=29      Text
+  pid=30      Image
+  pid=31      AndroidAppButton
+  pid=32      Leaderboard  <<<
+  pid=33      Main Camera
+  pid=34      EventManager  <<<
+  pid=35      Speed
+  pid=36      GUI Speed Up
+  pid=37      SpawnPos
+  pid=38      SynthRTwitterButton
+  pid=39      androidAppIcon
+  pid=40      GameScreen  <<<
+  pid=41      RobKaySFTwitterButton
+  pid=42      BackToMenuButton  <<<
+  pid=43      FeedbackPanel
+  pid=44      Speedmanager
+  pid=45      t_Spawner
+  pid=46      CreditPanel
+  pid=47      SpawnBuildingsPos
+  pid=48      Image
+  pid=49      TitleMenu  <<<
+  pid=50      GUI Score
+  pid=51      iFrameLinkButton
+  pid=52      MoreGamesText
+  pid=53      Text
+  pid=54      SpawnPool
+  pid=55      GUI Control Instructions
+  pid=56      Text
+  pid=57      gameByLabel
+  pid=58      MainMenuScreen  <<<
+  pid=59      HUDLeaderboard  <<<
+  pid=60      downloadLabel
+  pid=61      availableLabel
+  pid=62      PlayMakerGUI
+  pid=63      HUDLeft
+  pid=64      SoundButton  <<<
+  pid=65      ScoreScreen  <<<
+  pid=66      slopeWideBumpers
+  pid=67      Player Name
+  pid=68      androidAppIcon
+  pid=69      HUDRight
+  pid=70      Text
+  pid=71      GameOverScreen  <<<
+  pid=72      Image
+  pid=73      currentSpeed
+  pid=74      Sphere
+  pid=75      Utils
+  pid=97      GUI Score
+  pid=98      LongSlopeWithTunnel
+  pid=99      ScorePoint
+  pid=100     SpawnPool
+  pid=101     SpeedUp
+  pid=102     SpeedUpNoSpawning
+  pid=103     SphereBits
+  pid=104     buildings
+  pid=105     deathTower
+  pid=106     dogleg
+  pid=107     dropTunnel
+  pid=108     jump
+  pid=109     jumpGapMid
+  pid=110     obsticleLeft
+  pid=111     obsticleLeftRight
+  pid=112     obsticleMiddle
+  pid=113     obsticleMoveUpDown1
+  pid=114     obsticleMoveUpDown2
+  pid=115     obsticleMoveUpDown3
+  pid=116     obsticleMover
+  pid=117     obsticleThin
+  pid=118     slope
+  pid=119     slopeSpeedArrows
+  pid=120     slopeWideTiltLeft
+  pid=121     slopeWideTiltRight
+  pid=122     t_CloseCam
+  pid=123     t_CloseCamSmaller
+  pid=124     thin
+  pid=125     thinNoJump
+  pid=126     tunnel
+  pid=127     tunnelArc
+  pid=128     tunnelArcDanger
+  pid=129     tunnelArcLong
+  pid=130     tunnelArcLongDanger
+  pid=131     tunnelRoof
+  pid=132     Cube
+  pid=133     Cube
+  pid=134     Cube
+  pid=135     Cube
+  pid=136     Cube
+  pid=137     Cube
+  pid=138     Cube
+  pid=139     Cube
+  pid=140     Cube
+  pid=141     Cube
+  pid=142     Cube
+  pid=143     Cube
+  pid=144     Cube
+  pid=145     Cube
+  pid=146     Cube
+  pid=147     Cube
+  pid=148     Cube
+  pid=149     Cube
+  pid=150     Cube
+  pid=151     Cube
+  pid=152     Cube
+  pid=153     Cube
+  pid=154     Cube
+  pid=155     CollidePlane
+  pid=156     CollidePlane
+
+================================================================================
+RECTTRANSFORMS
+================================================================================
+
+  RectTransform  pid=36  GameObject=Text (1)
+    m_AnchoredPosition : (0.0000, 117.1700)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (825.5000, 82.6000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : SynthRTwitterButton (pid=38)
+
+  RectTransform  pid=37  GameObject=Text (5)
+    m_AnchoredPosition : (0.0000, -18.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (825.5000, 82.6000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : SynthRTwitterButton (pid=38)
+
+  RectTransform  pid=38  GameObject=Canvas  <<<
+    m_AnchoredPosition : (315.0000, 290.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (0.0000, 0.0000)
+    m_SizeDelta        : (900.0000, 828.5715)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=0
+    m_Children         : 8 child(ren)
+      - Speedmanager (pid=44)
+      - CreditPanel (pid=46)
+      - GUI Speed Up (pid=36)
+      - androidAppIcon (pid=39)
+      - FeedbackPanel (pid=43)
+      - SpawnPos (pid=37)
+      - RobKaySFTwitterButton (pid=41)
+      - SpawnBuildingsPos (pid=47)
+
+  RectTransform  pid=39  GameObject=Text (3)
+    m_AnchoredPosition : (0.0000, 227.5000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (825.5000, 82.6000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : SynthRTwitterButton (pid=38)
+
+  RectTransform  pid=40  GameObject=clickArea  <<<
+    m_AnchoredPosition : (-0.6300, 16.6100)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (190.8400, 139.7800)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : SpawnBuildingsPos (pid=47)
+
+  RectTransform  pid=41  GameObject=Text (6)
+    m_AnchoredPosition : (0.0000, -253.6000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (825.5000, 82.6000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : SynthRTwitterButton (pid=38)
+
+  RectTransform  pid=42  GameObject=Image
+    m_AnchoredPosition : (-0.9000, -30.7000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (666.8500, 3.2700)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : Speedmanager (pid=44)
+
+  RectTransform  pid=43  GameObject=Text (4)
+    m_AnchoredPosition : (0.0000, 227.5000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (825.5000, 82.6000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : SynthRTwitterButton (pid=38)
+
+  RectTransform  pid=44  GameObject=Button  <<<
+    m_AnchoredPosition : (0.0000, 50.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (825.5000, 60.2000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : SynthRTwitterButton (pid=38)
+    m_Children         : 2 child(ren)
+      - BackToMenuButton (pid=42)
+      - t_Spawner (pid=45)
+
+  RectTransform  pid=45  GameObject=Text (2)
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (825.5000, 82.6000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : Speedmanager (pid=44)
+
+  RectTransform  pid=46  GameObject=Text
+    m_AnchoredPosition : (0.0000, 227.5000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (825.5000, 82.6000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : SynthRTwitterButton (pid=38)
+
+  RectTransform  pid=47  GameObject=Y8logo
+    m_AnchoredPosition : (-448.0000, 170.0000)
+    m_AnchorMin        : (1.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 0.0000)
+    m_SizeDelta        : (189.0000, 107.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : SynthRTwitterButton (pid=38)
+    m_Children         : 1 child(ren)
+      - GameScreen (pid=40)
+
+  RectTransform  pid=190  GameObject=Text (1)
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=195
+
+  RectTransform  pid=191  GameObject=Text (5)
+    m_AnchoredPosition : (0.0000, -320.0000)
+    m_AnchorMin        : (0.5000, 1.0000)
+    m_AnchorMax        : (0.5000, 1.0000)
+    m_SizeDelta        : (285.0000, 28.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=214
+    m_Children         : 1 child(ren)
+      - pid=202
+
+  RectTransform  pid=192  GameObject=Text (3)
+    m_AnchoredPosition : (0.0000, 93.8370)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, -521.6000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=200
+
+  RectTransform  pid=193  GameObject=Text (6)
+    m_AnchoredPosition : (0.0000, -494.6000)
+    m_AnchorMin        : (0.5000, 1.0000)
+    m_AnchorMax        : (0.5000, 1.0000)
+    m_SizeDelta        : (662.5000, 72.3000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=213
+    m_Children         : 1 child(ren)
+      - pid=219
+
+  RectTransform  pid=194  GameObject=EventSystem
+    m_AnchoredPosition : (-90.0000, 58.0000)
+    m_AnchorMin        : (1.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 0.0000)
+    m_SizeDelta        : (152.0000, 86.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=217
+    m_Children         : 2 child(ren)
+      - pid=218
+      - pid=196
+
+  RectTransform  pid=195  GameObject=Text (2)
+    m_AnchoredPosition : (-153.0000, -117.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (196.7000, 45.9000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=200
+    m_Children         : 1 child(ren)
+      - pid=190
+
+  RectTransform  pid=196  GameObject=Y8logo
+    m_AnchoredPosition : (-0.6300, 16.6100)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (190.8400, 139.7800)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=194
+
+  RectTransform  pid=197  GameObject=Text
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=212
+
+  RectTransform  pid=198  GameObject=Idnet
+    m_AnchoredPosition : (0.0000, 42.0000)
+    m_AnchorMin        : (0.5000, 0.0000)
+    m_AnchorMax        : (0.5000, 0.0000)
+    m_SizeDelta        : (255.0000, 45.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=222
+    m_Children         : 2 child(ren)
+      - pid=199
+      - pid=229
+
+  RectTransform  pid=199  GameObject=Text
+    m_AnchoredPosition : (-26.0000, 1.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (-52.0000, -2.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=198
+
+  RectTransform  pid=200  GameObject=PromoScreen  <<<
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=217
+    m_Children         : 7 child(ren)
+      - pid=223
+      - pid=192
+      - pid=224
+      - pid=216
+      - pid=195
+      - pid=212
+      - pid=201
+
+  RectTransform  pid=201  GameObject=AndroidAppButton
+    m_AnchoredPosition : (145.5348, -87.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (240.0000, 280.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=200
+    m_Children         : 2 child(ren)
+      - pid=215
+      - pid=226
+
+  RectTransform  pid=202  GameObject=Text
+    m_AnchoredPosition : (0.0000, 1.8113)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=191
+
+  RectTransform  pid=203  GameObject=GameInfoTextScreen
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=217
+    m_Children         : 1 child(ren)
+      - pid=221
+
+  RectTransform  pid=204  GameObject=Text
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=208
+
+  RectTransform  pid=205  GameObject=Image
+    m_AnchoredPosition : (0.0000, 25.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (217.2000, 217.1900)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=206
+
+  RectTransform  pid=206  GameObject=AndroidAppButton
+    m_AnchoredPosition : (130.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.5000)
+    m_AnchorMax        : (0.0000, 0.5000)
+    m_SizeDelta        : (240.0000, 280.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=228
+    m_Children         : 2 child(ren)
+      - pid=205
+      - pid=209
+
+  RectTransform  pid=207  GameObject=Speed
+    m_AnchoredPosition : (-110.0000, -45.0000)
+    m_AnchorMin        : (1.0000, 1.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (200.0000, 70.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=210
+
+  RectTransform  pid=208  GameObject=SynthRTwitterButton
+    m_AnchoredPosition : (0.0000, -264.0000)
+    m_AnchorMin        : (0.5000, 1.0000)
+    m_AnchorMax        : (0.5000, 1.0000)
+    m_SizeDelta        : (285.0000, 28.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=214
+    m_Children         : 1 child(ren)
+      - pid=204
+
+  RectTransform  pid=209  GameObject=androidAppIcon
+    m_AnchoredPosition : (0.0000, -107.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (157.9000, 55.2000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=206
+
+  RectTransform  pid=210  GameObject=GameScreen  <<<
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=217
+    m_Children         : 2 child(ren)
+      - pid=207
+      - pid=230
+
+  RectTransform  pid=211  GameObject=RobKaySFTwitterButton
+    m_AnchoredPosition : (0.0000, -209.0000)
+    m_AnchorMin        : (0.5000, 1.0000)
+    m_AnchorMax        : (0.5000, 1.0000)
+    m_SizeDelta        : (285.0000, 28.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=214
+    m_Children         : 1 child(ren)
+      - pid=220
+
+  RectTransform  pid=212  GameObject=BackToMenuButton  <<<
+    m_AnchoredPosition : (0.0000, 26.0000)
+    m_AnchorMin        : (0.5000, 0.0000)
+    m_AnchorMax        : (0.5000, 0.0000)
+    m_SizeDelta        : (300.0000, 30.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=200
+    m_Children         : 1 child(ren)
+      - pid=197
+
+  RectTransform  pid=213  GameObject=FeedbackPanel
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=217
+    m_Children         : 1 child(ren)
+      - pid=193
+
+  RectTransform  pid=214  GameObject=CreditPanel
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=217
+    m_Children         : 3 child(ren)
+      - pid=211
+      - pid=208
+      - pid=191
+
+  RectTransform  pid=215  GameObject=Image
+    m_AnchoredPosition : (0.0000, 25.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (217.2000, 217.1900)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=201
+
+  RectTransform  pid=216  GameObject=iFrameLinkButton
+    m_AnchoredPosition : (-153.0000, -61.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (196.7000, 45.9000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=200
+    m_Children         : 1 child(ren)
+      - pid=227
+
+  RectTransform  pid=217  GameObject=Image
+    m_AnchoredPosition : (315.0000, 290.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (0.0000, 0.0000)
+    m_SizeDelta        : (630.0000, 580.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=0
+    m_Children         : 10 child(ren)
+      - pid=222
+      - pid=228
+      - pid=194
+      - pid=214
+      - pid=213
+      - pid=203
+      - pid=210
+      - pid=200
+      - pid=225
+      - pid=77
+
+  RectTransform  pid=218  GameObject=MoreGamesText
+    m_AnchoredPosition : (0.0000, 57.1000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (189.0000, 36.0900)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=194
+
+  RectTransform  pid=219  GameObject=Text
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=193
+
+  RectTransform  pid=220  GameObject=Text
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=211
+
+  RectTransform  pid=221  GameObject=gameByLabel
+    m_AnchoredPosition : (0.0000, -85.0000)
+    m_AnchorMin        : (0.0000, 1.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 90.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=203
+
+  RectTransform  pid=222  GameObject=MainMenuScreen  <<<
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=217
+    m_Children         : 1 child(ren)
+      - pid=198
+
+  RectTransform  pid=223  GameObject=downloadLabel
+    m_AnchoredPosition : (0.0000, 147.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, -521.6000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=200
+
+  RectTransform  pid=224  GameObject=availableLabel
+    m_AnchoredPosition : (-150.0000, -5.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (290.0000, 56.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=200
+
+  RectTransform  pid=225  GameObject=SoundButton  <<<
+    m_AnchoredPosition : (-49.0000, -50.0000)
+    m_AnchorMin        : (1.0000, 1.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (50.0000, 50.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=217
+
+  RectTransform  pid=226  GameObject=androidAppIcon
+    m_AnchoredPosition : (0.0000, -107.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (157.9000, 55.2000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=201
+
+  RectTransform  pid=227  GameObject=Text
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=216
+
+  RectTransform  pid=228  GameObject=GameOverScreen  <<<
+    m_AnchoredPosition : (0.0000, 0.0000)
+    m_AnchorMin        : (0.0000, 0.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (0.0000, 0.0000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=217
+    m_Children         : 1 child(ren)
+      - pid=206
+
+  RectTransform  pid=229  GameObject=Image
+    m_AnchoredPosition : (92.6000, 0.0000)
+    m_AnchorMin        : (0.5000, 0.5000)
+    m_AnchorMax        : (0.5000, 0.5000)
+    m_SizeDelta        : (31.6000, 35.0900)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=198
+
+  RectTransform  pid=230  GameObject=currentSpeed
+    m_AnchoredPosition : (-40.5000, -89.0000)
+    m_AnchorMin        : (1.0000, 1.0000)
+    m_AnchorMax        : (1.0000, 1.0000)
+    m_SizeDelta        : (60.9000, 27.7000)
+    m_Pivot            : (0.5000, 0.5000)
+    m_Father           : pid=210
+
+================================================================================
+CANVAS SCALER
+================================================================================
+  (No CanvasScaler found — may be embedded in binary data)
+
+================================================================================
+CANVAS COMPONENTS
+================================================================================
+  pid=188  GameObject=Image  RenderMode=0  SortingOrder=200
+  pid=189  GameObject=GameOverScreen  RenderMode=0  SortingOrder=0
+  pid=35  GameObject=Canvas  RenderMode=0  SortingOrder=0
+
+================================================================================
+UNITY UI BUTTONS
+================================================================================
+
+================================================================================
+PLAYMAKER FSM COMPONENTS
+================================================================================
+
+================================================================================
+PLAYMAKER MOUSE EVENTS COMPONENTS
+================================================================================
+
+================================================================================
+ALL MONOBEHAVIOUR SCRIPTS (summary)
+================================================================================
+  AddGizmoTrail  (1 instance(s))
+    pid=333  GameObject=Sphere
+  PlayMakerCollisionEnter  (13 instance(s))
+    pid=484  GameObject=obsticleMoveUpDown1
+    pid=486  GameObject=tunnelArcDanger
+    pid=487  GameObject=obsticleLeftRight
+    pid=488  GameObject=obsticleMiddle
+    pid=492  GameObject=obsticleThin
+    pid=497  GameObject=tunnelArcLongDanger
+    pid=503  GameObject=tunnel
+    pid=508  GameObject=obsticleMoveUpDown3
+    pid=509  GameObject=obsticleMoveUpDown2
+    pid=511  GameObject=deathTower
+    pid=512  GameObject=obsticleMover
+    pid=514  GameObject=obsticleLeft
+    pid=304  GameObject=SpawnBuildingsPos
+  PlayMakerFixedUpdate  (4 instance(s))
+    pid=274  GameObject=ControlManager
+    pid=284  GameObject=EventManager
+    pid=300  GameObject=Speedmanager
+    pid=334  GameObject=Sphere
+  PlayMakerLateUpdate  (1 instance(s))
+    pid=281  GameObject=Main Camera
+  PlayMakerTriggerEnter  (7 instance(s))
+    pid=489  GameObject=SpeedUpNoSpawning
+    pid=495  GameObject=SpeedUp
+    pid=496  GameObject=t_CloseCam
+    pid=507  GameObject=t_CloseCamSmaller
+    pid=513  GameObject=ScorePoint
+    pid=271  GameObject=t_fallOutZone
+    pid=303  GameObject=SpawnBuildingsPos
+  PlayMakerTriggerExit  (15 instance(s))
+    pid=485  GameObject=t_CloseCamSmaller
+    pid=490  GameObject=deathTower
+    pid=491  GameObject=t_CloseCam
+    pid=493  GameObject=jump
+    pid=494  GameObject=tunnelArcLong
+    pid=498  GameObject=tunnel
+    pid=499  GameObject=slope
+    pid=500  GameObject=SpeedUpNoSpawning
+    pid=501  GameObject=tunnelArc
+    pid=502  GameObject=obsticleLeftRight
+    pid=504  GameObject=LongSlopeWithTunnel
+    pid=505  GameObject=slopeSpeedArrows
+    pid=506  GameObject=obsticleLeft
+    pid=510  GameObject=obsticleMiddle
+    pid=325  GameObject=slopeWideBumpers
+  SimpleResizeButtonScript  (2 instance(s))
+    pid=265  GameObject=AndroidAppButton
+    pid=278  GameObject=AndroidAppButton
+  WebUtils  (2 instance(s))
+    pid=335  GameObject=Utils
+    pid=60  GameObject=Utils
+  Y8Branding  (1 instance(s))
+    pid=247  GameObject=EventSystem
+  Y8Utils  (1 instance(s))
+    pid=336  GameObject=Utils
+
+================================================================================
+OBJECT TYPE COUNTS
+================================================================================
+  MonoScript                          1209
+  MonoBehaviour                       196
+  GameObject                          151
+  Transform                           98
+  MeshFilter                          62
+  MeshRenderer                        59
+  BoxCollider                         55
+  RectTransform                       53
+  CanvasRenderer                      50
+  Texture2D                           37
+  Shader                              34
+  MeshCollider                        29
+  Rigidbody                           24
+  Mesh                                23
+  Material                            20
+  Animator                            16
+  Sprite                              13
+  Font                                7
+  AnimationClip                       6
+  GUIText                             6
+  GUITexture                          4
+  PreloadData                         3
+  PhysicMaterial                      3
+  Canvas                              3
+  Avatar                              2
+  Camera                              2
+  AudioListener                       2
+  RenderSettings                      2
+  Animation                           2
+  FlareLayer                          2
+  SphereCollider                      2
+  LightmapSettings                    2
+  PlayerSettings                      1
+  InputManager                        1
+  TagManager                          1
+  AudioManager                        1
+  ScriptMapper                        1
+  MonoManager                         1
+  GraphicsSettings                    1
+  TimeManager                         1
+  DelayedCallManager                  1
+  PhysicsManager                      1
+  BuildSettings                       1
+  QualitySettings                     1
+  ResourceManager                     1
+  NavMeshProjectSettings              1
+  Physics2DSettings                   1
+  RuntimeInitializeOnLoadManager      1
+  CloudWebServicesManager             1
+  UnityConnectSettings                1
+  AudioClip                           1
+  ParticleAnimator                    1
+  ParticleRenderer                    1
+  AudioSource                         1
+  MeshParticleEmitter                 1
+  GUILayer                            1
+  TrailRenderer                       1
+  TextAsset                           1

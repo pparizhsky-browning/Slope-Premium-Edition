@@ -1,5 +1,6 @@
 """
-Replace arial/arialbd in Unity bundle with Orbitron variable font.
+Replace bundled Unity UI fonts with Rajdhani so the in-game UI matches the
+SPE shell button typography.
 Also updates m_FontNames so Unity doesn't fall back to system Arial.
 Usage: python3 tools/replace_fonts.py
 """
@@ -8,8 +9,7 @@ import os, sys
 
 BUNDLE = "extracted/data/data.unity3d"
 OUT    = "extracted/data/data.modified.unity3d"
-# Orbitron variable font covers all weights in one file
-ORBITRON = "/tmp/Orbitron-VF.ttf"
+RAJDHANI = os.path.join("branding", "fonts", "Rajdhani-SemiBold.ttf")
 FONT_MAP = {
     "arial":                "arial",
     "arialbd":              "arialbd",
@@ -23,6 +23,10 @@ FONT_MAP = {
 env = UnityPy.load(BUNDLE)
 replaced = []
 
+if not os.path.exists(RAJDHANI):
+    print("Rajdhani font not found: %s" % RAJDHANI)
+    sys.exit(1)
+
 for obj in env.objects:
     if obj.type.name != "Font":
         continue
@@ -32,12 +36,12 @@ for obj in env.objects:
     if key not in FONT_MAP:
         continue
 
-    with open(ORBITRON, "rb") as f:
+    with open(RAJDHANI, "rb") as f:
         new_bytes = list(f.read())
 
     old_size = len(data.m_FontData) if data.m_FontData else 0
     data.m_FontData = new_bytes
-    data.m_FontNames = ["Orbitron"]
+    data.m_FontNames = ["Rajdhani"]
     data.save()
     replaced.append((name, old_size, len(new_bytes)))
     print("Replaced: %s  old=%d new=%d bytes" % (name, old_size, len(new_bytes)))

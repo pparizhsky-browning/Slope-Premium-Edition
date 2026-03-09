@@ -1,0 +1,111 @@
+BUTTON COORDINATE ANALYSIS
+Generated: 2026-03-04
+Source: extracted/reports/ui_layout.txt
+================================================================================
+
+DESIGN CANVAS DIMENSIONS
+  Scene 1 (main game): 630 × 580 Unity units
+    • Root container: Image (pid=217) SizeDelta=(630, 580)
+    • CanvasScaler: NOT readable — embedded in IL2CPP binary blob
+    • At runtime Unity scales this canvas to fill the screen via CanvasScaler
+    • Normalised coordinates scale equally regardless of actual resolution
+
+  Scene 2 (PreloaderScene): 900 × 828.57 Unity units
+    • Canvas (pid=38) SizeDelta=(900, 828.57)
+    • Contains clickArea — an invisible rect that receives the first tap/click
+
+
+================================================================================
+EXTRACTABLE CANVAS UI ELEMENTS (exact positions from RectTransform data)
+================================================================================
+
+  SoundButton (pid=225)
+    Parent: Image root (630×580)
+    Anchor: top-right (1,1) | Offset: (-49, -50) | Size: (50×50)
+    → normX = 0.9222   normY = 0.0862
+    → bounds: L=0.8825  R=0.9619  T=0.0431  B=0.1293
+    → DOM: near top-right corner
+
+  Idnet login widget (pid=198, in MainMenuScreen)
+    Parent: MainMenuScreen (fills 630×580 1:1)
+    Anchor: centre-bottom (0.5, 0) | Offset: (0, 42) | Size: (255×45)
+    → normX = 0.5000   normY = 0.9276
+    → bounds: L=0.2976  R=0.7024  T=0.8888  B=0.9664
+    → DOM: centred, near very bottom of screen
+
+  BackToMenuButton (pid=212, in PromoScreen)
+    Parent: PromoScreen (fills 630×580 1:1)
+    Anchor: centre-bottom (0.5, 0) | Offset: (0, 26) | Size: (300×30)
+    → normX = 0.5000   normY = 0.9552
+    → bounds: L=0.2619  R=0.7381  T=0.9293  B=0.9810
+    → DOM: centred, very bottom of PromoScreen
+
+  iFrameLinkButton (pid=216, in PromoScreen)
+    Parent: PromoScreen (fills 630×580 1:1)
+    Anchor: centre (0.5, 0.5) | Offset: (-153, -61) | Size: (197×46)
+    → normX = 0.2571   normY = 0.6052
+    → bounds: L=0.1008  R=0.4135  T=0.5655  B=0.6448
+    → DOM: left of centre, slightly below midpoint
+
+  clickArea (pid=40, scene 2 / PreloaderScene)
+    Parent: scene-2 canvas (900×828.57)
+    Anchor: centre (0.5, 0.5) | Offset: (-0.63, 16.61) | Size: (191×140)
+    → normX = 0.4993   normY = 0.4800
+    → bounds: L=0.3933  R=0.6053  T=0.3956  B=0.5643
+    → DOM: dead centre of screen — confirms "tap anywhere to start" role
+
+
+================================================================================
+NON-EXTRACTABLE: IMGUI / PlayMaker MAIN MENU BUTTONS
+================================================================================
+
+  The PLAY, LOGIN, LEADERBOARD, CREDITS buttons on the title menu are
+  rendered by PlayMakerGUI using Unity's legacy OnGUI() system.
+  Their pixel positions are encoded inside the PlayMaker FSM binary action
+  data embedded in MonoBehaviour blobs — UnityPy cannot decode those.
+
+  MainMenuScreen (pid=222) has only ONE Canvas-UI child:
+    • Idnet login widget (pid=198) — the "Log In / Guest" bar at the bottom
+
+  All other visible menu buttons (Play, Leaderboard, etc.) are IMGUI.
+
+  INITIAL ESTIMATES (based on design canvas 630×580 and typical Y8 layout):
+  ┌─────────────────────┬────────┬────────┬──────────────────────────────────┐
+  │ Element             │ normX  │ normY  │ Notes                            │
+  ├─────────────────────┼────────┼────────┼──────────────────────────────────┤
+  │ clickArea (exact)   │ 0.4993 │ 0.4800 │ Tap-to-start overlay, centred   │
+  │ PLAY button         │ 0.5000 │ 0.4800 │ ESTIMATE — calibrate at runtime  │
+  │ LOGIN button        │ 0.5000 │ 0.5800 │ ESTIMATE — calibrate at runtime  │
+  │ LEADERBOARD button  │ 0.5000 │ 0.6400 │ ESTIMATE — calibrate at runtime  │
+  │ AGAIN / retry       │ 0.5000 │ 0.5500 │ ESTIMATE — calibrate at runtime  │
+  │ Idnet login widget  │ 0.5000 │ 0.9276 │ Exact (Canvas UI)               │
+  │ SoundButton         │ 0.9222 │ 0.0862 │ Exact (Canvas UI, top-right)    │
+  │ BackToMenuButton    │ 0.5000 │ 0.9552 │ Exact (Canvas UI, PromoScreen)  │
+  └─────────────────────┴────────┴────────┴──────────────────────────────────┘
+
+
+================================================================================
+RUNTIME CALIBRATION PROCEDURE
+================================================================================
+
+  Paste this into the browser console while the game is running to
+  install a click-coordinate logger:
+
+    (function() {
+      var cv = document.querySelector('#gameContainer canvas');
+      cv.addEventListener('click', function(e) {
+        var r = cv.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width).toFixed(4);
+        var ny = ((e.clientY - r.top)  / r.height).toFixed(4);
+        console.log('%cCanvas click  normX=' + nx + '  normY=' + ny,
+          'color:cyan;font-weight:bold');
+      }, true);
+      console.log('%cClick logger installed — click any in-game button to see its coords',
+        'color:lime;font-weight:bold');
+    })();
+
+  Procedure:
+    1. Load the page; dismiss the HTML overlay by pressing Esc or modifying JS
+    2. Click each in-game button (PLAY, LOGIN, LEADERBOARD, CREDITS)
+    3. Record the normX / normY logged to console
+    4. Update the GAME_BUTTONS map in index.html with exact values

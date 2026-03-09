@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLOPE - Premium Edition</title>
+<title>Slope™: Premium Edition</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap');
 
@@ -535,6 +535,32 @@
     background: #0a1118;
     transition: opacity 0.5s ease;
   }
+  #menu-overlay.is-dispatching > * {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 140ms ease;
+  }
+  #menu-overlay::after {
+    content: attr(data-status);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bde8bd;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    text-shadow: 0 0 12px rgba(68, 255, 68, 0.35);
+    transition: opacity 180ms ease;
+  }
+  #menu-overlay.is-dispatching::after {
+    opacity: 1;
+  }
   #menu-overlay.hidden {
     opacity: 0;
     pointer-events: none;
@@ -596,6 +622,21 @@
     background: linear-gradient(90deg, #16a34a, #39ff14);
     box-shadow: 0 0 14px rgba(57,255,20,0.7);
     transition: width 120ms linear;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Shimmer sweep */
+  .loading-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    transform: skewX(-18deg);
+    animation: fillShimmer 1.6s ease-in-out infinite;
+  }
+  @keyframes fillShimmer {
+    0%   { left: -60%; }
+    100% { left: 140%; }
   }
   .loading-percent {
     margin-top: 8px;
@@ -695,6 +736,173 @@
   }
   #modal-close:hover .btn-text { color: #fff; text-shadow: 0 0 6px rgba(100, 255, 100, 0.4); }
 
+  /* === EXPANDED CSS VARIABLES === */
+  :root {
+    --bg-primary: #050505;
+    --bg-secondary: #0f1112;
+    --accent-glow: rgba(68, 255, 68, 0.4);
+    --btn-grad-start: #1c2b1c;
+    --btn-grad-end: #0a110a;
+    --text-primary: #b0d0b0;
+    --text-secondary: #888;
+  }
+
+  /* === STARFIELD === */
+  .starfield {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(180, 255, 200, 0.75);
+    animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.08; transform: scale(0.7); }
+    50%       { opacity: 0.85; transform: scale(1.3); }
+  }
+
+  /* === TITLE GLITCH === */
+  @keyframes titleGlitch {
+    0%, 87%, 100% { transform: none; }
+    88% { transform: translateX(3px) skewX(1deg);
+          filter: drop-shadow(0 0 25px rgba(50,255,50,0.4)) drop-shadow(-4px 0 rgba(255,50,50,0.55)); }
+    89% { transform: translateX(-2px) skewX(-1deg);
+          filter: drop-shadow(0 0 25px rgba(50,255,50,0.4)) drop-shadow(4px 0 rgba(50,80,255,0.55)); }
+    90% { transform: translateX(1px);
+          filter: drop-shadow(0 0 25px rgba(50,255,50,0.4)); }
+    92% { transform: none; }
+  }
+  .slope-title { animation: titleGlitch 9s ease-in-out infinite; }
+
+  /* === BUTTON ENTRANCE ANIMATIONS === */
+  @keyframes btnEntry {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .button-stack > *:nth-child(1) { animation: btnEntry 0.45s cubic-bezier(0.4,0,0.2,1) 0.10s both; }
+  .button-stack > *:nth-child(2) { animation: btnEntry 0.45s cubic-bezier(0.4,0,0.2,1) 0.22s both; }
+  .button-stack > *:nth-child(3) { animation: btnEntry 0.45s cubic-bezier(0.4,0,0.2,1) 0.34s both; }
+  .button-stack > *:nth-child(4) { animation: btnEntry 0.45s cubic-bezier(0.4,0,0.2,1) 0.46s both; }
+
+  /* === ANIMATED CRT SCANLINES === */
+  .scanlines {
+    animation: scanScroll 6s linear infinite;
+  }
+  @keyframes scanScroll {
+    0%   { background-position: 0 0; }
+    100% { background-position: 0 4px; }
+  }
+
+  /* === SOUND TOGGLE BUTTON (PERSISTENT) === */
+  .sound-toggle-btn {
+    position: absolute;
+    top: 0;
+    right: 200px; /* beside the expand panel */
+    width: 80px;
+    height: 48px;
+    z-index: 15;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    padding: 0;
+  }
+  .sound-toggle-btn:hover { opacity: 1; }
+  .sound-toggle-btn svg { display: block; }
+  .sound-toggle-btn:focus-visible {
+    outline: 2px solid #44ff44;
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  #spe-menu-btn {
+    position: absolute;
+    top: 0;
+    z-index: 15;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  #spe-menu-btn.is-visible {
+    opacity: 0.88;
+    pointer-events: auto;
+  }
+  #spe-menu-btn:hover { filter: brightness(1.2); }
+  #spe-menu-btn:focus-visible {
+    outline: 2px solid #44ff44;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  #spe-menu-btn svg {
+    display: block;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+  }
+  #spe-menu-btn text {
+    user-select: none;
+  }
+
+  /* === FOCUS VISIBLE STYLES === */
+  .menu-btn:focus-visible,
+  .deck-btn:focus-visible,
+  #modal-close:focus-visible,
+  .panel-topleft:focus-visible,
+  .panel-topright:focus-visible,
+  #expandBtn:focus-visible {
+    outline: 2px solid #44ff44;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .more-games:focus-visible {
+    outline: 2px solid #44ff44;
+    outline-offset: 3px;
+  }
+
+  /* === TOAST NOTIFICATION === */
+  #game-toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    padding: 10px 24px;
+    border-radius: 4px;
+    background: rgba(10, 20, 10, 0.92);
+    border: 1px solid #44ff44;
+    color: #b0d0b0;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 600px) {
+    .slope-title { font-size: 52px; letter-spacing: 6px; }
+    .button-stack { top: 160px; }
+    .menu-btn { width: 88vw; }
+    .btn-row-split { width: 88vw; }
+    .btn-half { width: calc(50% - 7px); }
+    .title-area { top: 20px; }
+    .deck-btn-center { width: 140px; font-size: 11px; }
+    .sound-toggle-btn { right: 160px; }
+  }
+  @media (max-width: 380px) {
+    .slope-title { font-size: 42px; letter-spacing: 4px; }
+    .button-stack { top: 140px; }
+    .premium-badge { padding: 3px 18px; }
+  }
+
 </style>
 </head>
 <body>
@@ -702,6 +910,33 @@
 <div class="game-container">
   <!-- Unity game canvas — always present behind everything -->
   <div id="gameContainer"></div>
+
+  <!-- Persistent sound toggle (visible over game and menu) -->
+  <button id="sound-toggle-btn" class="sound-toggle-btn" type="button" aria-label="Toggle sound">
+    <svg id="sound-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- speaker on state -->
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="#b0d0b0"/>
+    </svg>
+  </button>
+  <div class="panel-topleft" id="spe-menu-btn" tabindex="0" role="button" aria-label="Return to home menu">
+    <svg width="190" height="48" viewBox="0 0 190 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 H155 L190 0 L155 48 H0 Z" fill="url(#gunmetal-l-home)" />
+      <path d="M0 46 H150 L155 48 H0 Z" fill="rgba(255,255,255,0.15)" />
+      <path d="M153 48 L188 0 L190 0 L155 48 Z" fill="rgba(255,255,255,0.1)" />
+      <g stroke="#e0e0e0" stroke-width="2" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+        <path d="M35 27 V19 L43 13 L51 19 V27" />
+        <path d="M39 27 V22 H47 V27" />
+      </g>
+      <text x="68" y="25" fill="#e0e0e0" font-family="Rajdhani, sans-serif" font-size="14" font-weight="700" letter-spacing="2">Home</text>
+      <defs>
+        <linearGradient id="gunmetal-l-home" x1="0" y1="0" x2="160" y2="48">
+          <stop offset="0%" stop-color="#4a4d50" />
+          <stop offset="40%" stop-color="#2a2d30" />
+          <stop offset="100%" stop-color="#1a1c1e" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
 
   <!-- CRT scanlines — always on top, pointer-events: none -->
   <div class="scanlines"></div>
@@ -733,6 +968,7 @@
   <div id="menu-overlay">
 
   <!-- Background layers -->
+  <div id="starfield" class="starfield"></div>
   <div class="bg-texture"></div>
   <div class="grid-overlay"></div>
   <div class="grid-glow-lines"></div>
@@ -890,98 +1126,472 @@
     if (e.key === 'Escape') closeModal();
   });
 
-  // ── PLAY → dismiss menu overlay, reveal canvas, start game ────────────
-  document.querySelector('.btn-primary').addEventListener('click', function () {
-    document.getElementById('menu-overlay').classList.add('hidden');
-    document.getElementById('gameContainer').classList.add('canvas-visible');
-    var canvas = document.querySelector('#gameContainer canvas');
-    if (canvas) {
-      canvas.focus();
-      // Simulate a click at the canvas center to trigger Unity's internal play button
-      setTimeout(function () {
-        var rect = canvas.getBoundingClientRect();
-        var cx = rect.left + rect.width  / 2;
-        var cy = rect.top  + rect.height / 2;
-        ['mousedown', 'mouseup', 'click'].forEach(function (type) {
-          canvas.dispatchEvent(new MouseEvent(type, {
-            bubbles: true, cancelable: true, view: window,
-            clientX: cx, clientY: cy, button: 0
-          }));
-        });
-      }, 150);
+  // ── Debug probe: intercept & log all in-game SendMessage calls ──────────
+  (function () {
+    var _orig = window.SendMessage;
+    if (typeof _orig === 'function') {
+      window.SendMessage = function (obj, method, param) {
+        console.log('[SM←game] ' + obj + ' → ' + method + (param !== undefined ? ' | ' + param : ''));
+        return _orig.apply(this, arguments);
+      };
     }
-  });
+  }());
 
-  // ── Button wiring ─────────────────────────────────────────────────────────
+  // ── Centralised SendMessage wrapper ──────────────────────────────────────
+  // NOTE: Unity WebGL's SendMessage NEVER throws for missing targets/methods.
+  // Return value is only false if gameInstance doesn't exist yet.
+  function sendGameMessage(target, method, param) {
+    try {
+      if (!gameInstance) throw new Error('not ready');
+      if (param !== undefined) {
+        gameInstance.SendMessage(target, method, param);
+      } else {
+        gameInstance.SendMessage(target, method);
+      }
+      console.log('[SM→] ' + target + '.' + method + (param !== undefined ? '(' + param + ')' : '()'));
+      return true;
+    } catch (e) {
+      console.warn('[SM✗] ' + target + '.' + method + ' — ' + e.message);
+      return false;
+    }
+  }
 
-  // Helper: dismiss HTML overlay and hand focus to the game canvas
-  function enterGame() {
-    document.getElementById('menu-overlay').classList.add('hidden');
-    document.getElementById('gameContainer').classList.add('canvas-visible');
+  // ── Canvas click simulation ─────────────────────────────────────────────
+  // Emscripten registers 'mousedown'/'mouseup'/'mousemove' DOM listeners on
+  // the canvas and does NOT check event.isTrusted — synthetic events work.
+  // normX/normY: 0.0–1.0 from top-left of the canvas element.
+  // Returns a Promise that resolves after the full mousedown→mouseup sequence.
+  function clickCanvas(normX, normY, label) {
+    return new Promise(function (resolve) {
+      var canvas = document.querySelector('#gameContainer canvas');
+      if (!canvas) {
+        console.warn('[CC✗] canvas not found — ' + (label || ''));
+        return resolve();
+      }
+      var r  = canvas.getBoundingClientRect();
+      var cx = r.left + normX * r.width;
+      var cy = r.top  + normY * r.height;
+      var base = {
+        bubbles: true, cancelable: true, view: window,
+        clientX: cx, clientY: cy,
+        screenX: cx, screenY: cy,
+        button: 0, buttons: 1
+      };
+      // 1. mousemove — updates Unity's Input.mousePosition before the click
+      canvas.dispatchEvent(new MouseEvent('mousemove', base));
+      // 2. mousedown — button press
+      canvas.dispatchEvent(new MouseEvent('mousedown', base));
+      // 3. mouseup after 50 ms — completes the click; resolve when done
+      setTimeout(function () {
+        canvas.dispatchEvent(new MouseEvent('mouseup', Object.assign({}, base, { buttons: 0 })));
+        canvas.dispatchEvent(new MouseEvent('click', Object.assign({}, base, { buttons: 0, detail: 1 })));
+        resolve();
+      }, 50);
+      console.log('[CC→] ' + (label || '') + '  normX=' + normX + '  normY=' + normY +
+                  '  px=(' + cx.toFixed(1) + ', ' + cy.toFixed(1) + ')');
+    });
+  }
+
+  // ── In-game button coordinates (normalised 0–1 canvas space) ───────────
+  // Exact: derived from RectTransform data  (tools/extract_ui_layout.py)
+  // Estimate (*): IMGUI buttons — positions encoded in PlayMaker binary blobs
+  //   Run window.installClickLogger() in DevTools then click each in-game
+  //   button to read its exact normX/normY and update these values.
+  var DEFAULT_GAME_BTNS = {
+    play:         { x: 0.50, y: 0.48  },  // * IMGUI — calibrate
+    login:        { x: 0.50, y: 0.58  },  // * IMGUI — calibrate
+    leaderboard:  { x: 0.34, y: 0.64  },  // * IMGUI — calibrate
+    credits:      { x: 0.66, y: 0.64  },  // * IMGUI — calibrate
+    again:        { x: 0.50, y: 0.55  },  // * IMGUI — calibrate
+    sound:        { x: 0.9222, y: 0.0862 }, //  exact (Canvas UI RectTransform)
+    idnetBar:     { x: 0.50, y: 0.9276 }, //   exact Idnet widget RectTransform
+    promoLink:    { x: 0.2571, y: 0.6052 },
+    promoBack:    { x: 0.50, y: 0.9552 }
+  };
+  var GAME_BTNS = JSON.parse(JSON.stringify(DEFAULT_GAME_BTNS));
+  var BUTTON_OVERRIDE_KEY = 'slope_button_overrides';
+
+  function loadButtonOverrides() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(BUTTON_OVERRIDE_KEY) || '{}');
+      Object.keys(saved).forEach(function (key) {
+        if (GAME_BTNS[key] && typeof saved[key].x === 'number' && typeof saved[key].y === 'number') {
+          GAME_BTNS[key].x = saved[key].x;
+          GAME_BTNS[key].y = saved[key].y;
+        }
+      });
+    } catch (e) {
+      console.warn('[CALIBRATE✗] failed to load overrides — ' + e.message);
+    }
+  }
+
+  loadButtonOverrides();
+
+  // ── Developer click-coordinate logger ──────────────────────────────────
+  // Usage: open DevTools console, type: installClickLogger()
+  // Then click any in-game button to print its normX/normY.
+  window.installClickLogger = function () {
+    var canvas = document.querySelector('#gameContainer canvas');
+    if (!canvas) { console.warn('Canvas not found — run after game loads'); return; }
+    canvas.addEventListener('click', function (e) {
+      var r  = canvas.getBoundingClientRect();
+      var nx = ((e.clientX - r.left) / r.width).toFixed(4);
+      var ny = ((e.clientY - r.top)  / r.height).toFixed(4);
+      console.log('%c[CALIBRATE] normX=' + nx + '  normY=' + ny,
+                  'color:cyan;font-weight:bold;font-size:14px');
+    }, true);
+    console.log('%cClick logger installed — click any in-game button to log its coords',
+                'color:lime;font-weight:bold');
+  };
+
+  // ── Toast notification ────────────────────────────────────────────────────
+  function showToast(msg, duration) {
+    duration = duration || 2800;
+    var t = document.getElementById('game-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'game-toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(t._tid);
+    t._tid = setTimeout(function () { t.style.opacity = '0'; }, duration);
+  }
+
+  // ── Sound state (persisted via localStorage) ──────────────────────────────
+  var soundOn = localStorage.getItem('slope_sound') !== 'off';
+
+  function updateSoundIcon() {
+    var icon = document.getElementById('sound-icon');
+    if (!icon) return;
+    if (soundOn) {
+      icon.innerHTML = '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="#b0d0b0"/>';
+      document.getElementById('sound-toggle-btn').setAttribute('aria-label', 'Sound ON — click to mute');
+    } else {
+      icon.innerHTML = '<path d="M16.5 12A4.5 4.5 0 0 0 14 7.97V11.18L16.5 13.68A4.5 4.5 0 0 0 16.5 12zM19 12c0 .82-.15 1.61-.41 2.34l1.53 1.53c.56-1.2.88-2.52.88-3.87 0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zm-13.07-9L4.27 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L5.93 3z" fill="#555"/>';
+      document.getElementById('sound-toggle-btn').setAttribute('aria-label', 'Sound OFF — click to unmute');
+    }
+  }
+
+  function applySoundState(silent) {
+    // SoundButtonHandler (IL2CPP-preserved) on the SoundButton GameObject.
+    // OnClick() toggles state; individual SoundOn/SoundOff are direct setters.
+    sendGameMessage('SoundButton', 'OnClick');
+    sendGameMessage('SoundButton', soundOn ? 'SoundOn' : 'SoundOff');
+    // Also try clicking the Canvas UI sound button by position (exact coords)
+    if (gameLoaded) clickCanvas(GAME_BTNS.sound.x, GAME_BTNS.sound.y, 'sound');
+    updateSoundIcon();
+    if (!silent) showToast('Sound: ' + (soundOn ? 'ON' : 'OFF'));
+    localStorage.setItem('slope_sound', soundOn ? 'on' : 'off');
+  }
+
+  // ── Game readiness + deferred action queue ────────────────────────────────
+  // UnityProgress.js calls window.onGameLoaded() when the runtime is ready.
+  // We add an extra 700 ms so scene FSMs (TitleMenu etc.) fully activate first.
+  var gameLoaded = false;
+  var pendingGameAction = null;
+  window.onGameLoaded = function () {
+    setTimeout(function () {
+      gameLoaded = true;
+      if (pendingGameAction) {
+        var fn = pendingGameAction;
+        pendingGameAction = null;
+        fn();
+      }
+    }, 700);
+  };
+
+  function wait(ms) {
+    return new Promise(function (resolve) {
+      setTimeout(resolve, ms);
+    });
+  }
+
+  function focusGameCanvas() {
     var canvas = document.querySelector('#gameContainer canvas');
     if (canvas) canvas.focus();
   }
 
-  // Guest panel — informational
+  function setMenuDispatchState(active, statusText) {
+    var overlay = document.getElementById('menu-overlay');
+    if (!overlay) return;
+    overlay.dataset.status = active ? (statusText || 'CONNECTING TO GAME') : '';
+    overlay.classList.toggle('is-dispatching', !!active);
+  }
+
+  function setSpeMenuButtonVisible(visible) {
+    var btn = document.getElementById('spe-menu-btn');
+    if (!btn) return;
+    btn.classList.toggle('is-visible', !!visible);
+  }
+
+  function prepareGameInput(statusText) {
+    document.getElementById('gameContainer').classList.add('canvas-visible');
+    setMenuDispatchState(true, statusText);
+    setSpeMenuButtonVisible(false);
+    focusGameCanvas();
+  }
+
+  function revealGameCanvas() {
+    setMenuDispatchState(false, '');
+    document.getElementById('menu-overlay').classList.add('hidden');
+    document.getElementById('gameContainer').classList.add('canvas-visible');
+    setSpeMenuButtonVisible(true);
+    focusGameCanvas();
+  }
+
+  function clickMenuButton(menuButton) {
+    return clickCanvas(menuButton.x, menuButton.y, menuButton.label);
+  }
+
+  function returnToPremiumMenu() {
+    window.location.reload();
+  }
+
+  function runActionSequence(steps) {
+    return (steps || []).reduce(function (chain, step) {
+      return chain.then(function () {
+        return step();
+      });
+    }, Promise.resolve());
+  }
+
+  // Keep the HTML overlay as a visual mask while Unity registers the click.
+  // Only reveal the canvas after the action dispatch window has passed.
+  function dispatchGameAction(options, steps) {
+    if (typeof options === 'function' || Array.isArray(options)) {
+      steps = options;
+      options = {};
+    }
+    if (typeof steps === 'function') steps = [steps];
+    options = options || {};
+
+    var statusText = options.statusText || 'CONNECTING TO GAME';
+    var preDelay = options.preDelay !== undefined ? options.preDelay : 160;
+    var revealDelay = options.revealDelay !== undefined ? options.revealDelay : 320;
+    var revealCanvas = options.revealCanvas !== false;
+
+    prepareGameInput(statusText);
+
+    function execute() {
+      wait(preDelay)
+        .then(function () {
+          return runActionSequence(steps);
+        })
+        .then(function () {
+          if (!revealCanvas) {
+            setMenuDispatchState(false, '');
+            return;
+          }
+          return wait(revealDelay).then(revealGameCanvas);
+        })
+        .catch(function (err) {
+          console.warn('[ACTION✗] ' + statusText + ' — ' + err.message);
+          setMenuDispatchState(false, '');
+        });
+    }
+
+    if (gameLoaded) {
+      execute();
+    } else {
+      pendingGameAction = execute;
+    }
+  }
+
+  // ── Starfield: generate CSS stars ─────────────────────────────────────────
+  (function () {
+    var sf = document.getElementById('starfield');
+    if (!sf) return;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 90; i++) {
+      var s = document.createElement('div');
+      var sz = (Math.random() * 1.8 + 0.6).toFixed(1);
+      s.className = 'star';
+      s.style.cssText =
+        'width:' + sz + 'px;height:' + sz + 'px;' +
+        'left:' + (Math.random() * 100).toFixed(2) + '%;' +
+        'top:'  + (Math.random() * 100).toFixed(2) + '%;' +
+        '--dur:' + (Math.random() * 3 + 2).toFixed(1) + 's;' +
+        '--delay:-' + (Math.random() * 5).toFixed(1) + 's;' +
+        'animation-delay:var(--delay)';
+      frag.appendChild(s);
+    }
+    sf.appendChild(frag);
+  }());
+
+  // ── PLAY ───────────────────────────────────────────────────────────────
+  // The Play button is rendered by PlayMakerGUI (legacy IMGUI) — there is no
+  // Unity UI Button component and no C# method to call directly.
+  // No CanvasScripts method exists for starting gameplay either.
+  // Strategy:
+  //   1. keep the HTML overlay up as a full-screen mask
+  //   2. make the canvas focusable/visible underneath the mask
+  //   3. clickCanvas() the in-game Play button, then reveal the game view
+  document.querySelector('.btn-primary').addEventListener('click', function () {
+    dispatchGameAction({
+      statusText: 'STARTING RUN',
+      preDelay: 180,
+      revealDelay: 1050
+    }, function () {
+      return clickMenuButton({ x: GAME_BTNS.play.x, y: GAME_BTNS.play.y, label: 'play' });
+    });
+  });
+
+  // ── Guest panel → attempt auto-login, show info modal ─────────────────────
   document.getElementById('panel-guest').addEventListener('click', function () {
-    showModal('GUEST MODE', 'You are playing as a guest.<br>Login to save your progress and compete on leaderboards.');
+    var tried = sendGameMessage('IDNET(Idnet.cs)', 'AutoLogin');
+    showModal('GUEST MODE',
+      'You are playing as a guest.' +
+      (tried ? '<br><small style="color:#888;font-size:0.9em">Auto-login attempted — requires active ID.net session.</small>' : '') +
+      '<br><br>Login to save progress &amp; compete on leaderboards.<br>' +
+      '<a href="https://www.id.net" target="_blank" rel="noopener" style="color:#44ff44">Create ID.net account ↗</a>'
+    );
   });
   document.getElementById('panel-guest').addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
   });
 
-  // LOGIN — dismiss overlay, then call Unity ID.net login
+  // ── LOGIN ──────────────────────────────────────────────────────────────
+  // The visible title-screen Login button is IMGUI. Route to the original
+  // Unity title-menu button rather than the bottom Idnet bar or speculative FSM events.
   document.getElementById('btn-login').addEventListener('click', function () {
-    enterGame();
-    try { gameInstance.SendMessage('IdnetSample', 'Login'); } catch(e) { console.log('Login SendMessage:', e); }
+    dispatchGameAction({
+      statusText: 'OPENING LOGIN',
+      preDelay: 180,
+      revealDelay: 520
+    }, function () {
+      return clickMenuButton({ x: GAME_BTNS.login.x, y: GAME_BTNS.login.y, label: 'login' });
+    });
   });
 
-  // LEADERBOARD — dismiss overlay, then show in-game leaderboard
+  // ── LEADERBOARD ────────────────────────────────────────────────────────
+  // Use the original title-screen button. The direct SendMessage variants were
+  // landing on the wrong Unity screens.
   document.getElementById('btn-leaderboard').addEventListener('click', function () {
-    enterGame();
-    try { gameInstance.SendMessage('Leaderboard', 'Show'); } catch(e) { console.log('Leaderboard SendMessage:', e); }
+    dispatchGameAction({
+      statusText: 'OPENING LEADERBOARD',
+      preDelay: 180,
+      revealDelay: 520
+    }, function () {
+      return clickMenuButton({ x: GAME_BTNS.leaderboard.x, y: GAME_BTNS.leaderboard.y, label: 'leaderboard' });
+    });
   });
 
-  // CREDITS — dismiss overlay, then show in-game promo/credits screen
+  // ── CREDITS ────────────────────────────────────────────────────────────
+  // Use the original title-screen Credits button instead of the promo screen.
   document.getElementById('btn-credits').addEventListener('click', function () {
-    enterGame();
-    try { gameInstance.SendMessage('Canvas', 'ShowPromoScreen'); } catch(e) { console.log('Credits SendMessage:', e); }
+    dispatchGameAction({
+      statusText: 'OPENING CREDITS',
+      preDelay: 180,
+      revealDelay: 520
+    }, function () {
+      return clickMenuButton({ x: GAME_BTNS.credits.x, y: GAME_BTNS.credits.y, label: 'credits' });
+    });
   });
 
-  // SETTINGS — toggle game sound via in-game SoundButton
+  // ── SETTINGS → full settings modal ────────────────────────────────────────
+  document.getElementById('btn-settings').addEventListener('click', function () {
+    var sndColor   = soundOn ? '#44ff44' : '#555';
+    var sndBg      = soundOn ? 'rgba(68,255,68,0.08)' : 'transparent';
+    var fsLabel    = document.fullscreenElement ? 'EXIT FULLSCREEN' : 'ENTER FULLSCREEN';
+    showModal('SETTINGS',
+      '<div style="display:flex;flex-direction:column;gap:16px;align-items:stretch;text-align:left">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center">' +
+          '<span style="letter-spacing:2px;color:#b0d0b0">SOUND</span>' +
+          '<button id="settings-sound-toggle" type="button" style="' +
+            'background:' + sndBg + ';border:1px solid ' + sndColor + ';color:' + sndColor + ';' +
+            'padding:6px 20px;font-family:Rajdhani,sans-serif;font-size:14px;' +
+            'letter-spacing:2px;cursor:pointer;border-radius:3px;transition:all 0.2s' +
+          '">' + (soundOn ? 'ON' : 'OFF') + '</button>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center">' +
+          '<span style="letter-spacing:2px;color:#b0d0b0">FULLSCREEN</span>' +
+          '<button id="settings-fs-toggle" type="button" style="' +
+            'background:transparent;border:1px solid #666;color:#aaa;' +
+            'padding:6px 20px;font-family:Rajdhani,sans-serif;font-size:14px;' +
+            'letter-spacing:1.5px;cursor:pointer;border-radius:3px' +
+          '">' + fsLabel + '</button>' +
+        '</div>' +
+        '<div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:12px;font-size:13px;color:#555;letter-spacing:1px">' +
+          'Settings control sound and fullscreen only.' +
+        '</div>' +
+      '</div>'
+    );
+    setTimeout(function () {
+      var st = document.getElementById('settings-sound-toggle');
+      if (st) {
+        st.addEventListener('click', function () {
+          soundOn = !soundOn;
+          applySoundState();
+          var c = soundOn ? '#44ff44' : '#555';
+          st.textContent    = soundOn ? 'ON' : 'OFF';
+          st.style.color    = c;
+          st.style.borderColor = c;
+          st.style.background  = soundOn ? 'rgba(68,255,68,0.08)' : 'transparent';
+        });
+      }
+      var sf = document.getElementById('settings-fs-toggle');
+      if (sf) {
+        sf.addEventListener('click', function () {
+          if (!document.fullscreenElement) {
+            document.querySelector('.game-container').requestFullscreen &&
+              document.querySelector('.game-container').requestFullscreen();
+          } else {
+            document.exitFullscreen && document.exitFullscreen();
+          }
+          closeModal();
+        });
+      }
+    }, 40);
+  });
+
+  // ── Persistent sound toggle button ────────────────────────────────────────
   (function () {
-    var soundOn = true;
-    document.getElementById('btn-settings').addEventListener('click', function () {
+    updateSoundIcon();
+    document.getElementById('sound-toggle-btn').addEventListener('click', function () {
       soundOn = !soundOn;
-      try { gameInstance.SendMessage('SoundButton', 'ToggleSound'); } catch(e) { console.log('Sound SendMessage:', e); }
-      showModal('SETTINGS', 'Sound: <strong>' + (soundOn ? 'ON 🔊' : 'OFF 🔇') + '</strong><br><br>Click SETTINGS again to toggle.');
+      applySoundState();
+    });
+    // Apply stored state to game after load
+    window.addEventListener('load', function () {
+      setTimeout(function () { if (!soundOn) applySoundState(true); }, 1800);
     });
   }());
 
-  // Feedback — open feedback email directly
+  // ── Feedback → GitHub Issues ───────────────────────────────────────────────
   document.getElementById('btn-feedback').addEventListener('click', function () {
-    window.location.href = 'mailto:feedback@slope.game';
+    window.open(
+      'https://github.com/pparizhsky-browning/Slope-Premium-Edition/issues/new?title=Feedback',
+      '_blank', 'noopener,noreferrer'
+    );
   });
 
-  // Download App — use Unity WebUtils bridge with fallback
+  // ── Download App → original in-game promo/download screen ────────────────
   document.getElementById('btn-download').addEventListener('click', function () {
-    try {
-      gameInstance.SendMessage('Utils', 'OpenNewWindow', 'https://slope.game/app');
-    } catch(e) {
-      window.open('https://slope.game/app', '_blank', 'noopener,noreferrer');
-    }
+    dispatchGameAction({
+      statusText: 'OPENING DOWNLOAD',
+      preDelay: 140,
+      revealDelay: 320
+    }, function () {
+      sendGameMessage('Canvas', 'ShowPromoScreen');
+    });
   });
 
-  // More Games — use Unity WebUtils bridge with fallback
+  // ── More Games → Y8 homepage ──────────────────────────────────────────────
   document.getElementById('btn-more-games').addEventListener('click', function () {
-    try {
-      gameInstance.SendMessage('Utils', 'OpenNewWindow', 'https://slope.game');
-    } catch(e) {
-      window.open('https://slope.game', '_blank', 'noopener,noreferrer');
-    }
+    window.open('https://www.y8.com', '_blank', 'noopener,noreferrer');
   });
   document.getElementById('btn-more-games').addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+  });
+
+  document.getElementById('spe-menu-btn').addEventListener('click', returnToPremiumMenu);
+  document.getElementById('spe-menu-btn').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      returnToPremiumMenu();
+    }
   });
 
   // ── Expand / Fullscreen toggle ────────────────────────────────────────────
