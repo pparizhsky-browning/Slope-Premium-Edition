@@ -1,4 +1,4 @@
-Bundle : /workspaces/Slope-Premium-Edition/extracted/data/data.unity3d
+Bundle : /Users/peterp/Projects/SlopePrem/extracted/data/data.unity3d
 Objects: 2203
 GameObjects found: 135
 

@@ -1,0 +1,51 @@
+{
+  "name": "Canvas",
+  "path_id": 7,
+  "components": [
+    {
+      "path_id": 217,
+      "type": "RectTransform",
+      "raw_file": "component_217_RectTransform.bin",
+      "raw_size": 228,
+      "readable": true,
+      "name": "<unnamed>",
+      "typetree_file": "component_217_RectTransform.json"
+    },
+    {
+      "path_id": 188,
+      "type": "Canvas",
+      "raw_file": "component_188_Canvas.bin",
+      "raw_size": 55,
+      "readable": true,
+      "name": "<unnamed>",
+      "typetree_file": "component_188_Canvas.json"
+    },
+    {
+      "path_id": 245,
+      "type": "MonoBehaviour",
+      "raw_file": "component_245_MonoBehaviour.bin",
+      "raw_size": 76,
+      "readable": false,
+      "read_error": "Expected to read 76 bytes, but only read 32 bytes",
+      "typetree_file": "component_245_MonoBehaviour.json"
+    },
+    {
+      "path_id": 244,
+      "type": "MonoBehaviour",
+      "raw_file": "component_244_MonoBehaviour.bin",
+      "raw_size": 44,
+      "readable": false,
+      "read_error": "Expected to read 44 bytes, but only read 32 bytes",
+      "typetree_file": "component_244_MonoBehaviour.json"
+    },
+    {
+      "path_id": 246,
+      "type": "MonoBehaviour",
+      "raw_file": "component_246_MonoBehaviour.bin",
+      "raw_size": 80,
+      "readable": false,
+      "read_error": "Expected to read 80 bytes, but only read 32 bytes",
+      "typetree_file": "component_246_MonoBehaviour.json"
+    }
+  ]
+}

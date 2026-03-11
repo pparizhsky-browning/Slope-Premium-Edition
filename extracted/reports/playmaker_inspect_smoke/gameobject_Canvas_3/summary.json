@@ -1,0 +1,42 @@
+{
+  "name": "Canvas",
+  "path_id": 3,
+  "components": [
+    {
+      "path_id": 38,
+      "type": "RectTransform",
+      "raw_file": "component_38_RectTransform.bin",
+      "raw_size": 204,
+      "readable": true,
+      "name": "<unnamed>",
+      "typetree_file": "component_38_RectTransform.json"
+    },
+    {
+      "path_id": 35,
+      "type": "Canvas",
+      "raw_file": "component_35_Canvas.bin",
+      "raw_size": 55,
+      "readable": true,
+      "name": "<unnamed>",
+      "typetree_file": "component_35_Canvas.json"
+    },
+    {
+      "path_id": 52,
+      "type": "MonoBehaviour",
+      "raw_file": "component_52_MonoBehaviour.bin",
+      "raw_size": 76,
+      "readable": false,
+      "read_error": "Expected to read 76 bytes, but only read 32 bytes",
+      "typetree_file": "component_52_MonoBehaviour.json"
+    },
+    {
+      "path_id": 51,
+      "type": "MonoBehaviour",
+      "raw_file": "component_51_MonoBehaviour.bin",
+      "raw_size": 44,
+      "readable": false,
+      "read_error": "Expected to read 44 bytes, but only read 32 bytes",
+      "typetree_file": "component_51_MonoBehaviour.json"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "PlayMakerGUI",
+  "path_id": 62,
+  "components": [
+    {
+      "path_id": 102,
+      "type": "Transform",
+      "raw_file": "component_102_Transform.bin",
+      "raw_size": 68,
+      "readable": true,
+      "name": "<unnamed>",
+      "typetree_file": "component_102_Transform.json"
+    },
+    {
+      "path_id": 320,
+      "type": "MonoBehaviour",
+      "raw_file": "component_320_MonoBehaviour.bin",
+      "raw_size": 72,
+      "readable": false,
+      "read_error": "Expected to read 72 bytes, but only read 32 bytes",
+      "typetree_file": "component_320_MonoBehaviour.json"
+    }
+  ]
+}

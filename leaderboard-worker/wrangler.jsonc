@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "slopeprem-leaderboard",
+  "main": "src/index.js",
+  "compatibility_date": "2026-03-11",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "slopeprem-leaderboard",
+      "database_id": "replace-with-your-d1-database-id"
+    }
+  ]
+}

@@ -403,10 +403,6 @@
     to { opacity: 1; }
   }
 
-  .btn-row-split { display: flex; gap: 14px; width: 340px; }
-  .btn-half { width: calc(50% - 7px); height: 46px; }
-  .btn-half .btn-text { font-size: 15px; letter-spacing: 2px; }
-
   /* Refined Sparkles for PLAY */
   .sparkle-container {
     position: absolute; right: 20px; top: 0; bottom: 0; width: 60px;
@@ -886,16 +882,134 @@
     white-space: nowrap;
   }
 
+  /* === CALIBRATION STUDIO === */
+  #calibration-panel {
+    position: fixed;
+    top: 68px;
+    right: 18px;
+    width: min(360px, calc(100vw - 36px));
+    z-index: 220;
+    display: none;
+    border: 1px solid rgba(68, 255, 68, 0.35);
+    border-radius: 8px;
+    background: rgba(10, 16, 12, 0.94);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.7), 0 0 18px rgba(68, 255, 68, 0.12);
+    backdrop-filter: blur(8px);
+  }
+  #calibration-panel.visible {
+    display: block;
+  }
+  .calibration-header {
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .calibration-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #d8ffd8;
+  }
+  .calibration-subtitle {
+    margin-top: 6px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    line-height: 1.35;
+    color: #9cbc9c;
+  }
+  .calibration-status {
+    margin-top: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #44ff44;
+    min-height: 18px;
+  }
+  .calibration-list {
+    padding: 10px 12px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .calibration-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .calibration-row.is-armed {
+    border-color: rgba(68,255,68,0.45);
+    box-shadow: inset 0 0 0 1px rgba(68,255,68,0.22);
+    background: rgba(68,255,68,0.06);
+  }
+  .calibration-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #d7e7d7;
+  }
+  .calibration-coords {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    color: #93b693;
+    margin-top: 4px;
+  }
+  .calibration-btn {
+    min-width: 78px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid rgba(68,255,68,0.35);
+    border-radius: 4px;
+    background: rgba(68,255,68,0.08);
+    color: #d7ffd7;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .calibration-btn:hover {
+    background: rgba(68,255,68,0.14);
+  }
+  .calibration-btn.secondary {
+    border-color: rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.04);
+    color: #bcc8bc;
+  }
+  .calibration-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .calibration-note {
+    padding: 0 12px 12px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #839783;
+  }
+
   /* === RESPONSIVE === */
   @media (max-width: 600px) {
     .slope-title { font-size: 52px; letter-spacing: 6px; }
     .button-stack { top: 160px; }
     .menu-btn { width: 88vw; }
-    .btn-row-split { width: 88vw; }
-    .btn-half { width: calc(50% - 7px); }
     .title-area { top: 20px; }
     .deck-btn-center { width: 140px; font-size: 11px; }
     .sound-toggle-btn { right: 160px; }
+    #calibration-panel { top: 56px; right: 12px; width: calc(100vw - 24px); }
   }
   @media (max-width: 380px) {
     .slope-title { font-size: 42px; letter-spacing: 4px; }
@@ -1035,23 +1149,17 @@
       </div>
     </button>
 
-    <!-- LOGIN (Secondary Stealth Button) -->
-    <button class="menu-btn" id="btn-login" type="button">
+    <!-- LEADERBOARD -->
+    <button class="menu-btn" id="btn-leaderboard" type="button">
       <div class="btn-inner"></div>
-      <div class="btn-text">LOGIN</div>
+      <div class="btn-text">LEADERBOARD</div>
     </button>
 
-    <!-- LEADERBOARD / CREDITS -->
-    <div class="btn-row-split">
-      <button class="menu-btn btn-half" id="btn-leaderboard" type="button">
-        <div class="btn-inner"></div>
-        <div class="btn-text">LEADERBOARD</div>
-      </button>
-      <button class="menu-btn btn-half" id="btn-credits" type="button">
-        <div class="btn-inner"></div>
-        <div class="btn-text">CREDITS</div>
-      </button>
-    </div>
+    <!-- CREDITS -->
+    <button class="menu-btn" id="btn-credits" type="button">
+      <div class="btn-inner"></div>
+      <div class="btn-text">CREDITS</div>
+    </button>
 
     <!-- SETTINGS -->
     <button class="menu-btn" id="btn-settings" type="button">
@@ -1094,6 +1202,20 @@
     </div>
   </div>
 
+  <div id="calibration-panel" aria-hidden="true">
+    <div class="calibration-header">
+      <div class="calibration-title">Control Calibration</div>
+      <div class="calibration-subtitle">Capture the exact canvas position for the remaining estimated title menu action: Play.</div>
+      <div class="calibration-status" id="calibration-status">Open the title menu, then arm Play.</div>
+    </div>
+    <div class="calibration-list" id="calibration-list"></div>
+    <div class="calibration-actions">
+      <button class="calibration-btn secondary" id="calibration-reset-all" type="button">Reset All</button>
+      <button class="calibration-btn" id="calibration-close" type="button">Done</button>
+    </div>
+    <div class="calibration-note">When an action is armed, click the matching control in the live Unity canvas. Coordinates are saved automatically.</div>
+  </div>
+
 </div><!-- /.game-container -->
 
 <script src="TemplateData/UnityProgress.js"></script>
@@ -1117,6 +1239,7 @@
     var mo = document.getElementById('modal-overlay');
     mo.classList.remove('visible');
     mo.setAttribute('aria-hidden', 'true');
+    leaderboardState.open = false;
   }
   document.getElementById('modal-close').addEventListener('click', closeModal);
   document.getElementById('modal-overlay').addEventListener('click', function (e) {
@@ -1132,10 +1255,405 @@
     if (typeof _orig === 'function') {
       window.SendMessage = function (obj, method, param) {
         console.log('[SM←game] ' + obj + ' → ' + method + (param !== undefined ? ' | ' + param : ''));
+        handleOutboundGameMessage(obj, method, param);
         return _orig.apply(this, arguments);
       };
     }
   }());
+
+  var LEADERBOARD_CONFIG = {
+    apiBase: (window.SLOPE_LEADERBOARD_API || '').replace(/\/$/, ''),
+    leaderboardLimit: 15,
+    capturedScoreStorageKey: 'slope_leaderboard_capture_v1',
+    playerNameStorageKey: 'slope_leaderboard_name_v1'
+  };
+  var leaderboardState = {
+    open: false,
+    entries: [],
+    message: '',
+    error: '',
+    lastDetectedScore: null,
+    lastDetectedSource: '',
+    lastProbeAt: 0
+  };
+
+  try {
+    var savedCapture = JSON.parse(localStorage.getItem(LEADERBOARD_CONFIG.capturedScoreStorageKey) || 'null');
+    if (savedCapture && Number.isInteger(savedCapture.score) && savedCapture.score >= 0) {
+      leaderboardState.lastDetectedScore = savedCapture.score;
+      leaderboardState.lastDetectedSource = savedCapture.source || 'stored';
+    }
+  } catch (error) {
+    console.warn('[LEADERBOARD✗] failed to restore score capture', error);
+  }
+
+  function buildLeaderboardApiUrl(path) {
+    return (LEADERBOARD_CONFIG.apiBase || '') + path;
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatScore(score) {
+    return Number(score || 0).toLocaleString('en-US');
+  }
+
+  function setCapturedScore(score, source) {
+    if (!Number.isInteger(score) || score < 0) return;
+    leaderboardState.lastDetectedScore = score;
+    leaderboardState.lastDetectedSource = source || 'probe';
+    leaderboardState.lastProbeAt = Date.now();
+    localStorage.setItem(LEADERBOARD_CONFIG.capturedScoreStorageKey, JSON.stringify({
+      score: score,
+      source: leaderboardState.lastDetectedSource,
+      capturedAt: leaderboardState.lastProbeAt
+    }));
+
+    var scoreInput = document.getElementById('leaderboard-score');
+    if (scoreInput && !scoreInput.value) {
+      scoreInput.value = String(score);
+    }
+    refreshLeaderboardDetectedScore();
+  }
+
+  function handleOutboundGameMessage(target, method, param) {
+    if (method === 'ShowGameOverScreen' || /score/i.test(method || '')) {
+      window.setTimeout(function () {
+        probeLatestScore('message:' + method);
+      }, 450);
+    }
+  }
+
+  function readScoreFromKnownGlobals() {
+    var candidates = [
+      window.IdNetApi && window.IdNetApi.CurrentScore,
+      window.IdNetApi && window.IdNetApi.BestScore,
+      window.CurrentScore,
+      window.BestScore
+    ];
+    for (var i = 0; i < candidates.length; i += 1) {
+      var value = Number(candidates[i]);
+      if (Number.isInteger(value) && value >= 0) {
+        return { score: value, source: 'global' };
+      }
+    }
+    return null;
+  }
+
+  function readScoreFromLocalStorage() {
+    for (var i = 0; i < localStorage.length; i += 1) {
+      var key = localStorage.key(i);
+      if (!key || !/score/i.test(key)) continue;
+      var rawValue = localStorage.getItem(key);
+      var numericValue = Number(rawValue);
+      if (Number.isInteger(numericValue) && numericValue >= 0) {
+        return { score: numericValue, source: 'localStorage:' + key };
+      }
+    }
+    return null;
+  }
+
+  function readScoreFromTextBlob(text, keyPrefix) {
+    var patterns = [
+      /CurrentScore[^0-9-]{0,32}(-?\d{1,10})/i,
+      /BestScore[^0-9-]{0,32}(-?\d{1,10})/i,
+      /score[^0-9-]{0,16}(-?\d{1,10})/i
+    ];
+    for (var i = 0; i < patterns.length; i += 1) {
+      var match = text.match(patterns[i]);
+      if (!match) continue;
+      var value = Number(match[1]);
+      if (Number.isInteger(value) && value >= 0) {
+        return { score: value, source: keyPrefix };
+      }
+    }
+    return null;
+  }
+
+  function readScoreFromIdbfs() {
+    return new Promise(function (resolve) {
+      if (!window.indexedDB) {
+        resolve(null);
+        return;
+      }
+
+      var request = window.indexedDB.open('/idbfs');
+      request.onerror = function () {
+        resolve(null);
+      };
+      request.onsuccess = function () {
+        var db = request.result;
+        var transaction;
+        try {
+          transaction = db.transaction(['FILE_DATA'], 'readonly');
+        } catch (error) {
+          resolve(null);
+          return;
+        }
+        var store = transaction.objectStore('FILE_DATA');
+        var getAllKeys = typeof store.getAllKeys === 'function' ? store.getAllKeys() : null;
+        var getAll = typeof store.getAll === 'function' ? store.getAll() : null;
+
+        if (!getAllKeys || !getAll) {
+          resolve(null);
+          return;
+        }
+
+        var results = { keys: null, values: null, settled: false };
+        function settle(value) {
+          if (results.settled) return;
+          results.settled = true;
+          db.close();
+          resolve(value);
+        }
+        function maybeResolve() {
+          if (!results.keys || !results.values) return;
+          for (var i = 0; i < results.keys.length; i += 1) {
+            var key = String(results.keys[i] || '');
+            var value = results.values[i] || {};
+            var contents = value.contents;
+            if (!contents) continue;
+            try {
+              var bytes = contents instanceof Uint8Array ? contents : new Uint8Array(contents);
+              var text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+              var detected = readScoreFromTextBlob(text, 'idbfs:' + key);
+              if (detected) {
+                settle(detected);
+                return;
+              }
+            } catch (error) {
+            }
+          }
+          settle(null);
+        }
+
+        getAllKeys.onerror = function () { settle(null); };
+        getAll.onerror = function () { settle(null); };
+        getAllKeys.onsuccess = function () {
+          results.keys = getAllKeys.result || [];
+          maybeResolve();
+        };
+        getAll.onsuccess = function () {
+          results.values = getAll.result || [];
+          maybeResolve();
+        };
+      };
+    });
+  }
+
+  function probeLatestScore(reason) {
+    var globalScore = readScoreFromKnownGlobals();
+    if (globalScore) {
+      setCapturedScore(globalScore.score, globalScore.source + ':' + reason);
+      return Promise.resolve(globalScore);
+    }
+
+    var storageScore = readScoreFromLocalStorage();
+    if (storageScore) {
+      setCapturedScore(storageScore.score, storageScore.source + ':' + reason);
+      return Promise.resolve(storageScore);
+    }
+
+    return readScoreFromIdbfs().then(function (idbfsScore) {
+      if (idbfsScore) {
+        setCapturedScore(idbfsScore.score, idbfsScore.source + ':' + reason);
+        return idbfsScore;
+      }
+      return null;
+    });
+  }
+
+  function leaderboardStatusText() {
+    if (leaderboardState.lastDetectedScore == null) {
+      return 'No score detected yet. Finish a run, or enter a score manually.';
+    }
+    return 'Detected last run score: <strong>' + formatScore(leaderboardState.lastDetectedScore) + '</strong>' +
+      (leaderboardState.lastDetectedSource ? ' <span style="color:#667">(' + escapeHtml(leaderboardState.lastDetectedSource) + ')</span>' : '');
+  }
+
+  function refreshLeaderboardDetectedScore() {
+    var node = document.getElementById('leaderboard-detected-score');
+    if (node) {
+      node.innerHTML = leaderboardStatusText();
+    }
+  }
+
+  function renderLeaderboardRows(entries) {
+    if (!entries.length) {
+      return '<div style="padding:14px 0;color:#777;text-align:center">No scores yet.</div>';
+    }
+    return entries.map(function (entry) {
+      return '' +
+        '<div style="display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.06)">' +
+          '<div style="color:#7dff7d;font-family:Orbitron,sans-serif">#' + entry.rank + '</div>' +
+          '<div style="color:#e6ffe6">' + escapeHtml(entry.name) + '</div>' +
+          '<div style="color:#b0d0b0">' + formatScore(entry.score) + '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderLeaderboardModal() {
+    var storedName = localStorage.getItem(LEADERBOARD_CONFIG.playerNameStorageKey) || '';
+    showModal('LEADERBOARD',
+      '<div style="display:flex;flex-direction:column;gap:14px;text-align:left">' +
+        '<div id="leaderboard-detected-score" style="padding:12px 14px;border:1px solid rgba(68,255,68,0.24);border-radius:6px;background:rgba(10,18,10,0.86);color:#9fc49f">' + leaderboardStatusText() + '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 140px auto;gap:10px;align-items:end">' +
+          '<label style="display:flex;flex-direction:column;gap:6px">' +
+            '<span style="letter-spacing:0.12em;color:#7dff7d;font-size:0.76rem">PLAYER NAME</span>' +
+            '<input id="leaderboard-name" maxlength="16" value="' + escapeHtml(storedName) + '" style="background:#0d120d;border:1px solid rgba(68,255,68,0.22);border-radius:4px;color:#e6ffe6;padding:10px 12px;font:inherit" placeholder="Anonymous alias">' +
+          '</label>' +
+          '<label style="display:flex;flex-direction:column;gap:6px">' +
+            '<span style="letter-spacing:0.12em;color:#7dff7d;font-size:0.76rem">SCORE</span>' +
+            '<input id="leaderboard-score" type="number" min="0" step="1" value="' + (leaderboardState.lastDetectedScore == null ? '' : String(leaderboardState.lastDetectedScore)) + '" style="background:#0d120d;border:1px solid rgba(68,255,68,0.22);border-radius:4px;color:#e6ffe6;padding:10px 12px;font:inherit" placeholder="0">' +
+          '</label>' +
+          '<button id="leaderboard-submit" type="button" style="background:rgba(68,255,68,0.08);border:1px solid #44ff44;color:#44ff44;padding:10px 14px;border-radius:4px;font:inherit;letter-spacing:0.08em;cursor:pointer">SUBMIT</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+          '<button id="leaderboard-probe-score" type="button" style="background:transparent;border:1px solid #666;color:#aaa;padding:8px 12px;border-radius:4px;font:inherit;cursor:pointer">Probe Score</button>' +
+          '<button id="leaderboard-refresh" type="button" style="background:transparent;border:1px solid #666;color:#aaa;padding:8px 12px;border-radius:4px;font:inherit;cursor:pointer">Refresh Board</button>' +
+        '</div>' +
+        '<div id="leaderboard-status" style="min-height:20px;color:#889688"></div>' +
+        '<div style="border:1px solid rgba(255,255,255,0.06);border-radius:6px;overflow:hidden;background:rgba(0,0,0,0.22)">' +
+          '<div style="display:grid;grid-template-columns:56px 1fr auto;gap:12px;padding:10px 12px;background:rgba(255,255,255,0.04);color:#7dff7d;font-size:0.78rem;letter-spacing:0.12em">' +
+            '<div>RANK</div><div>PLAYER</div><div>SCORE</div>' +
+          '</div>' +
+          '<div id="leaderboard-rows">Loading leaderboard…</div>' +
+        '</div>' +
+      '</div>'
+    );
+    leaderboardState.open = true;
+    wireLeaderboardModalEvents();
+    refreshLeaderboardDetectedScore();
+    probeLatestScore('open').then(function (result) {
+      if (result) {
+        var scoreInput = document.getElementById('leaderboard-score');
+        if (scoreInput && !scoreInput.value) {
+          scoreInput.value = String(result.score);
+        }
+        setLeaderboardStatus('Captured score ' + formatScore(result.score), false);
+      }
+    });
+    loadLeaderboardEntries();
+  }
+
+  function setLeaderboardStatus(message, isError) {
+    leaderboardState.message = isError ? '' : (message || '');
+    leaderboardState.error = isError ? (message || '') : '';
+    var node = document.getElementById('leaderboard-status');
+    if (node) {
+      node.textContent = leaderboardState.error || leaderboardState.message;
+      node.style.color = leaderboardState.error ? '#ff8b7d' : '#889688';
+    }
+  }
+
+  function wireLeaderboardModalEvents() {
+    var refreshButton = document.getElementById('leaderboard-refresh');
+    var probeButton = document.getElementById('leaderboard-probe-score');
+    var submitButton = document.getElementById('leaderboard-submit');
+
+    if (refreshButton) {
+      refreshButton.addEventListener('click', function () {
+        loadLeaderboardEntries();
+      });
+    }
+    if (probeButton) {
+      probeButton.addEventListener('click', function () {
+        setLeaderboardStatus('Probing Unity score state…', false);
+        probeLatestScore('manual').then(function (result) {
+          if (result) {
+            var scoreInput = document.getElementById('leaderboard-score');
+            if (scoreInput) scoreInput.value = String(result.score);
+            setLeaderboardStatus('Captured score ' + formatScore(result.score), false);
+          } else {
+            setLeaderboardStatus('No score found yet. Finish a run, then try again.', true);
+          }
+        });
+      });
+    }
+    if (submitButton) {
+      submitButton.addEventListener('click', function () {
+        submitLeaderboardScore();
+      });
+    }
+  }
+
+  function loadLeaderboardEntries() {
+    var rows = document.getElementById('leaderboard-rows');
+    if (rows) rows.innerHTML = '<div style="padding:14px 12px;color:#777">Loading leaderboard…</div>';
+    setLeaderboardStatus('Loading leaderboard…', false);
+
+    fetch(buildLeaderboardApiUrl('/api/leaderboard?limit=' + LEADERBOARD_CONFIG.leaderboardLimit))
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (payload) {
+        leaderboardState.entries = payload.entries || [];
+        var rowsNode = document.getElementById('leaderboard-rows');
+        if (rowsNode) rowsNode.innerHTML = renderLeaderboardRows(leaderboardState.entries);
+        setLeaderboardStatus('Leaderboard updated.', false);
+      })
+      .catch(function (error) {
+        var rowsNode = document.getElementById('leaderboard-rows');
+        if (rowsNode) rowsNode.innerHTML = '<div style="padding:14px 12px;color:#ff8b7d">Unable to load leaderboard.</div>';
+        setLeaderboardStatus('Unable to load leaderboard. Set window.SLOPE_LEADERBOARD_API or host the API under /api.', true);
+        console.warn('[LEADERBOARD✗] load failed', error);
+      });
+  }
+
+  function submitLeaderboardScore() {
+    var nameInput = document.getElementById('leaderboard-name');
+    var scoreInput = document.getElementById('leaderboard-score');
+    if (!nameInput || !scoreInput) return;
+
+    var payload = {
+      name: nameInput.value.trim(),
+      score: Number(scoreInput.value)
+    };
+
+    if (!/^[A-Za-z0-9._ -]{3,16}$/.test(payload.name)) {
+      setLeaderboardStatus('Name must be 3-16 characters using letters, numbers, spaces, dots, dashes, or underscores.', true);
+      return;
+    }
+    if (!Number.isInteger(payload.score) || payload.score < 0) {
+      setLeaderboardStatus('Enter a valid score before submitting.', true);
+      return;
+    }
+
+    localStorage.setItem(LEADERBOARD_CONFIG.playerNameStorageKey, payload.name);
+    setLeaderboardStatus('Submitting score…', false);
+
+    fetch(buildLeaderboardApiUrl('/api/scores'), {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (response) {
+        return response.json().then(function (body) {
+          return { ok: response.ok, body: body };
+        });
+      })
+      .then(function (result) {
+        if (!result.ok) {
+          throw new Error(result.body && result.body.error ? result.body.error : 'submit failed');
+        }
+        if (result.body.duplicate) {
+          setLeaderboardStatus('Duplicate submission ignored.', true);
+          return;
+        }
+        setLeaderboardStatus(result.body.isHighScore ? 'New personal best saved.' : 'Score recorded. Best score unchanged.', false);
+        loadLeaderboardEntries();
+      })
+      .catch(function (error) {
+        setLeaderboardStatus(error.message || 'Unable to submit score.', true);
+      });
+  }
 
   // ── Centralised SendMessage wrapper ──────────────────────────────────────
   // NOTE: Unity WebGL's SendMessage NEVER throws for missing targets/methods.
@@ -1156,35 +1674,162 @@
     }
   }
 
+  function isFullscreenActive() {
+    return !!(
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement
+    );
+  }
+
+  function setShellFullscreen(enabled) {
+    if (enabled) {
+      if (gameInstance && typeof gameInstance.SetFullscreen === 'function') {
+        gameInstance.SetFullscreen(1);
+        return true;
+      }
+
+      var container = document.querySelector('.game-container');
+      if (container && container.requestFullscreen) {
+        container.requestFullscreen();
+        return true;
+      }
+      return false;
+    }
+
+    if (isFullscreenActive()) {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+        return true;
+      }
+      if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+        return true;
+      }
+      if (document.mozCancelFullScreen) {
+        document.mozCancelFullScreen();
+        return true;
+      }
+      if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+        return true;
+      }
+    }
+
+    if (gameInstance && typeof gameInstance.SetFullscreen === 'function') {
+      gameInstance.SetFullscreen(0);
+      return true;
+    }
+
+    return false;
+  }
+
+  function buildInputEventInit(cx, cy, buttons, detail) {
+    return {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      view: window,
+      clientX: cx,
+      clientY: cy,
+      screenX: window.screenX + cx,
+      screenY: window.screenY + cy,
+      button: 0,
+      buttons: buttons,
+      detail: detail || 0,
+      ctrlKey: false,
+      shiftKey: false,
+      altKey: false,
+      metaKey: false
+    };
+  }
+
+  function safeDispatch(target, EventCtor, type, init) {
+    if (typeof EventCtor !== 'function') return false;
+    try {
+      target.dispatchEvent(new EventCtor(type, init));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function dispatchTouchTap(target, cx, cy) {
+    if (typeof Touch !== 'function' || typeof TouchEvent !== 'function') {
+      return false;
+    }
+
+    var pageX = window.scrollX + cx;
+    var pageY = window.scrollY + cy;
+    var touchTarget = document.elementFromPoint(cx, cy) || target;
+    var touch = new Touch({
+      identifier: Date.now(),
+      target: touchTarget,
+      clientX: cx,
+      clientY: cy,
+      pageX: pageX,
+      pageY: pageY,
+      screenX: window.screenX + cx,
+      screenY: window.screenY + cy,
+      radiusX: 2,
+      radiusY: 2,
+      rotationAngle: 0,
+      force: 1
+    });
+
+    var touchStart = safeDispatch(target, TouchEvent, 'touchstart', {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      touches: [touch],
+      targetTouches: [touch],
+      changedTouches: [touch]
+    });
+    var touchEnd = safeDispatch(target, TouchEvent, 'touchend', {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      touches: [],
+      targetTouches: [],
+      changedTouches: [touch]
+    });
+    return touchStart || touchEnd;
+  }
+
   // ── Canvas click simulation ─────────────────────────────────────────────
   // Emscripten registers 'mousedown'/'mouseup'/'mousemove' DOM listeners on
   // the canvas and does NOT check event.isTrusted — synthetic events work.
   // normX/normY: 0.0–1.0 from top-left of the canvas element.
   // Returns a Promise that resolves after the full mousedown→mouseup sequence.
   function clickCanvas(normX, normY, label) {
-    return new Promise(function (resolve) {
+    return new Promise(function (resolve, reject) {
       var canvas = document.querySelector('#gameContainer canvas');
       if (!canvas) {
         console.warn('[CC✗] canvas not found — ' + (label || ''));
-        return resolve();
+        return reject(new Error('canvas not found'));
       }
       var r  = canvas.getBoundingClientRect();
       var cx = r.left + normX * r.width;
       var cy = r.top  + normY * r.height;
-      var base = {
-        bubbles: true, cancelable: true, view: window,
-        clientX: cx, clientY: cy,
-        screenX: cx, screenY: cy,
-        button: 0, buttons: 1
-      };
-      // 1. mousemove — updates Unity's Input.mousePosition before the click
-      canvas.dispatchEvent(new MouseEvent('mousemove', base));
-      // 2. mousedown — button press
-      canvas.dispatchEvent(new MouseEvent('mousedown', base));
+      var hoverInit = buildInputEventInit(cx, cy, 0, 0);
+      var pressInit = buildInputEventInit(cx, cy, 1, 1);
+      var releaseInit = buildInputEventInit(cx, cy, 0, 1);
+
+      safeDispatch(canvas, PointerEvent, 'pointerover', hoverInit);
+      safeDispatch(canvas, PointerEvent, 'pointerenter', hoverInit);
+      safeDispatch(canvas, PointerEvent, 'pointermove', hoverInit);
+      safeDispatch(canvas, MouseEvent, 'mouseover', hoverInit);
+      safeDispatch(canvas, MouseEvent, 'mouseenter', hoverInit);
+      safeDispatch(canvas, MouseEvent, 'mousemove', hoverInit);
+      safeDispatch(canvas, PointerEvent, 'pointerdown', pressInit);
+      safeDispatch(canvas, MouseEvent, 'mousedown', pressInit);
       // 3. mouseup after 50 ms — completes the click; resolve when done
       setTimeout(function () {
-        canvas.dispatchEvent(new MouseEvent('mouseup', Object.assign({}, base, { buttons: 0 })));
-        canvas.dispatchEvent(new MouseEvent('click', Object.assign({}, base, { buttons: 0, detail: 1 })));
+        safeDispatch(canvas, PointerEvent, 'pointerup', releaseInit);
+        safeDispatch(canvas, MouseEvent, 'mouseup', releaseInit);
+        safeDispatch(canvas, MouseEvent, 'click', releaseInit);
+        dispatchTouchTap(canvas, cx, cy);
         resolve();
       }, 50);
       console.log('[CC→] ' + (label || '') + '  normX=' + normX + '  normY=' + normY +
@@ -1198,21 +1843,117 @@
   //   Run window.installClickLogger() in DevTools then click each in-game
   //   button to read its exact normX/normY and update these values.
   var DEFAULT_GAME_BTNS = {
+    clickArea:    { x: 0.4993, y: 0.4800 }, // exact preloader clickArea
     play:         { x: 0.50, y: 0.48  },  // * IMGUI — calibrate
     login:        { x: 0.50, y: 0.58  },  // * IMGUI — calibrate
-    leaderboard:  { x: 0.34, y: 0.64  },  // * IMGUI — calibrate
-    credits:      { x: 0.66, y: 0.64  },  // * IMGUI — calibrate
+    leaderboard:  { x: 0.50, y: 0.64  },  // * IMGUI — report-derived default
+    credits:      { x: 0.50, y: 0.64  },  // legacy shell value; credits now use HTML menu
     again:        { x: 0.50, y: 0.55  },  // * IMGUI — calibrate
     sound:        { x: 0.9222, y: 0.0862 }, //  exact (Canvas UI RectTransform)
     idnetBar:     { x: 0.50, y: 0.9276 }, //   exact Idnet widget RectTransform
     promoLink:    { x: 0.2571, y: 0.6052 },
     promoBack:    { x: 0.50, y: 0.9552 }
   };
+  var REPORT_DERIVED_BUTTONS = {
+    play:    { x: 0.50, y: 0.48 },
+    leaderboard: { x: 0.50, y: 0.64 },
+    credits: { x: 0.50, y: 0.64 }
+  };
   var GAME_BTNS = JSON.parse(JSON.stringify(DEFAULT_GAME_BTNS));
-  var BUTTON_OVERRIDE_KEY = 'slope_button_overrides';
+  var BUTTON_OVERRIDE_KEY = 'slope_button_overrides_v2';
+  var LEGACY_BUTTON_OVERRIDE_KEYS = ['slope_button_overrides'];
+  var CALIBRATABLE_BUTTON_KEYS = ['play'];
+  var DEFAULT_CLICK_FALLBACK_OFFSETS = [
+    { x: 0, y: 0 },
+    { x: 0, y: -0.016 },
+    { x: 0, y: 0.016 },
+    { x: -0.024, y: 0 },
+    { x: 0.024, y: 0 },
+    { x: -0.04, y: 0 },
+    { x: 0.04, y: 0 },
+    { x: -0.02, y: -0.012 },
+    { x: 0.02, y: -0.012 },
+    { x: -0.02, y: 0.012 },
+    { x: 0.02, y: 0.012 }
+  ];
+  var BUTTON_FALLBACK_PATTERNS = {
+    play: [
+      { x: 0, y: 0 },
+      { x: 0, y: -0.018 },
+      { x: 0, y: 0.018 },
+      { x: -0.028, y: 0 },
+      { x: 0.028, y: 0 },
+      { x: -0.05, y: 0 },
+      { x: 0.05, y: 0 },
+      { x: -0.032, y: -0.014 },
+      { x: 0.032, y: -0.014 },
+      { x: -0.032, y: 0.014 },
+      { x: 0.032, y: 0.014 }
+    ],
+  };
+  var MENU_ACTIONS = {
+    play: {
+      mode: 'click',
+      buttonKey: 'play',
+      primeLegacyMenu: true,
+      statusText: 'STARTING RUN',
+      preDelay: 180,
+      revealDelay: 1050,
+      nextView: 'in-run'
+    },
+    login: {
+      mode: 'message',
+      target: 'IDNET(Idnet.cs)',
+      method: 'LoginRegister',
+      statusText: 'OPENING LOGIN',
+      preDelay: 180,
+      revealCanvas: false,
+      revealDelay: 520,
+      nextView: 'account-menu'
+    },
+    leaderboard: {
+      mode: 'custom',
+      statusText: 'OPENING LEADERBOARD',
+      preDelay: 120,
+      revealCanvas: false,
+      revealDelay: 0,
+      nextView: 'leaderboard'
+    },
+    download: {
+      mode: 'message',
+      target: 'Canvas',
+      method: 'ShowPromoScreen',
+      statusText: 'OPENING DOWNLOAD',
+      preDelay: 140,
+      revealDelay: 320,
+      nextView: 'promo-screen'
+    },
+    promoBack: {
+      mode: 'message',
+      target: 'Canvas',
+      method: 'PromoScreen_BackToMenu',
+      statusText: 'RETURNING TO MENU',
+      preDelay: 120,
+      revealDelay: 280,
+      nextView: 'title-menu'
+    }
+  };
+  var bridgeState = {
+    currentView: 'booting',
+    dispatchInProgress: false,
+    pendingAction: null,
+    legacyMenuPrimed: false
+  };
+  var calibrationState = {
+    active: false,
+    armedKey: null
+  };
 
   function loadButtonOverrides() {
     try {
+      LEGACY_BUTTON_OVERRIDE_KEYS.forEach(function (legacyKey) {
+        localStorage.removeItem(legacyKey);
+      });
       var saved = JSON.parse(localStorage.getItem(BUTTON_OVERRIDE_KEY) || '{}');
       Object.keys(saved).forEach(function (key) {
         if (GAME_BTNS[key] && typeof saved[key].x === 'number' && typeof saved[key].y === 'number') {
@@ -1226,6 +1967,146 @@
   }
 
   loadButtonOverrides();
+
+  function saveButtonOverrides() {
+    var payload = {};
+    Object.keys(GAME_BTNS).forEach(function (key) {
+      if (!DEFAULT_GAME_BTNS[key]) return;
+      if (GAME_BTNS[key].x !== DEFAULT_GAME_BTNS[key].x || GAME_BTNS[key].y !== DEFAULT_GAME_BTNS[key].y) {
+        payload[key] = { x: GAME_BTNS[key].x, y: GAME_BTNS[key].y };
+      }
+    });
+    localStorage.setItem(BUTTON_OVERRIDE_KEY, JSON.stringify(payload));
+  }
+
+  function resetButtonOverride(buttonKey) {
+    if (!DEFAULT_GAME_BTNS[buttonKey] || !GAME_BTNS[buttonKey]) return;
+    GAME_BTNS[buttonKey].x = DEFAULT_GAME_BTNS[buttonKey].x;
+    GAME_BTNS[buttonKey].y = DEFAULT_GAME_BTNS[buttonKey].y;
+    saveButtonOverrides();
+  }
+
+  function resetAllButtonOverrides() {
+    Object.keys(DEFAULT_GAME_BTNS).forEach(function (key) {
+      if (!GAME_BTNS[key]) return;
+      GAME_BTNS[key].x = DEFAULT_GAME_BTNS[key].x;
+      GAME_BTNS[key].y = DEFAULT_GAME_BTNS[key].y;
+    });
+    localStorage.removeItem(BUTTON_OVERRIDE_KEY);
+  }
+
+  function clampUnitInterval(value) {
+    return Math.max(0.01, Math.min(0.99, value));
+  }
+
+  function formatCalibrationPoint(point) {
+    return 'x ' + point.x.toFixed(4) + '  y ' + point.y.toFixed(4);
+  }
+
+  function setBridgeView(view, reason) {
+    if (bridgeState.currentView === view) return;
+    bridgeState.currentView = view;
+    console.log('[STATE] ' + view + (reason ? ' <- ' + reason : ''));
+  }
+
+  function getClickCandidates(buttonKey) {
+    var base = GAME_BTNS[buttonKey];
+    if (!base) return [];
+    var candidates = [];
+    var seen = {};
+
+    function addCandidates(anchor, suffix) {
+      var offsets = BUTTON_FALLBACK_PATTERNS[buttonKey] || DEFAULT_CLICK_FALLBACK_OFFSETS;
+      offsets.forEach(function (offset, index) {
+        var x = clampUnitInterval(anchor.x + offset.x);
+        var y = clampUnitInterval(anchor.y + offset.y);
+        var key = x.toFixed(4) + ':' + y.toFixed(4);
+        if (seen[key]) return;
+        seen[key] = true;
+        candidates.push({
+          x: x,
+          y: y,
+          label: buttonKey + (suffix || '') + (index === 0 ? '' : '#retry' + index)
+        });
+      });
+    }
+
+    addCandidates(base, '');
+    if (REPORT_DERIVED_BUTTONS[buttonKey]) {
+      addCandidates(REPORT_DERIVED_BUTTONS[buttonKey], '#report');
+    }
+    return candidates;
+  }
+
+  function clickMenuButton(buttonKey) {
+    var candidates = getClickCandidates(buttonKey);
+    if (!candidates.length) {
+      return Promise.reject(new Error('missing button calibration for ' + buttonKey));
+    }
+    return candidates.reduce(function (chain, candidate) {
+      return chain.catch(function () {
+        return clickCanvas(candidate.x, candidate.y, candidate.label)
+          .then(function () {
+            return wait(90);
+          });
+      });
+    }, Promise.reject(new Error('initial'))).catch(function () {
+      throw new Error('all click fallbacks exhausted for ' + buttonKey);
+    });
+  }
+
+  function primeLegacyMenu() {
+    if (bridgeState.legacyMenuPrimed) {
+      return Promise.resolve();
+    }
+    bridgeState.legacyMenuPrimed = true;
+    return clickCanvas(GAME_BTNS.clickArea.x, GAME_BTNS.clickArea.y, 'clickArea#wake')
+      .then(function () {
+        return wait(260);
+      });
+  }
+
+  function runMenuAction(actionName) {
+    var action = MENU_ACTIONS[actionName];
+    if (!action) {
+      return Promise.reject(new Error('unknown action ' + actionName));
+    }
+    if (action.mode === 'custom') {
+      if (actionName === 'leaderboard') {
+        renderLeaderboardModal();
+        return Promise.resolve();
+      }
+      return Promise.reject(new Error('missing custom action handler for ' + actionName));
+    }
+    if (action.mode === 'message') {
+      var ok = sendGameMessage(action.target, action.method, action.param);
+      if (!ok) return Promise.reject(new Error('SendMessage failed for ' + actionName));
+      return Promise.resolve();
+    }
+    if (action.primeLegacyMenu) {
+      return primeLegacyMenu().then(function () {
+        return clickMenuButton(action.buttonKey);
+      });
+    }
+    return clickMenuButton(action.buttonKey);
+  }
+
+  function triggerMenuAction(actionName) {
+    var action = MENU_ACTIONS[actionName];
+    if (!action) {
+      console.warn('[ACTION✗] unknown action ' + actionName);
+      return;
+    }
+    dispatchGameAction({
+      statusText: action.statusText,
+      preDelay: action.preDelay,
+      revealCanvas: action.revealCanvas,
+      revealDelay: action.revealDelay,
+      nextView: action.nextView
+    }, function () {
+      return runMenuAction(actionName);
+    });
+  }
 
   // ── Developer click-coordinate logger ──────────────────────────────────
   // Usage: open DevTools console, type: installClickLogger()
@@ -1259,6 +2140,112 @@
     t._tid = setTimeout(function () { t.style.opacity = '0'; }, duration);
   }
 
+  function setCalibrationStatus(message) {
+    var node = document.getElementById('calibration-status');
+    if (node) node.textContent = message;
+  }
+
+  function openCreditsMenu() {
+    showModal('CREDITS',
+      '<div style="display:flex;flex-direction:column;gap:14px;text-align:left">' +
+        '<div style="padding:14px 16px;border:1px solid rgba(68,255,68,0.36);border-radius:6px;background:linear-gradient(180deg, rgba(14,24,14,0.96) 0%, rgba(8,14,8,0.98) 100%);box-shadow:inset 0 0 0 1px rgba(68,255,68,0.08)">' +
+          '<div style="font-family:Orbitron,sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#7dff7d;margin-bottom:6px">Premium Edition</div>' +
+          '<div style="font-size:1.2rem;font-weight:700;color:#e6ffe6;letter-spacing:0.03em">Made by Peter Parizhsky</div>' +
+          '<div style="margin-top:6px;font-size:0.98rem;color:#9fc49f;line-height:1.45">Premium Edition shell, branding, presentation, and menu bridge adaptation.</div>' +
+        '</div>' +
+        '<div style="padding:12px 16px;border:1px solid rgba(68,255,68,0.28);border-radius:4px;background:rgba(0,0,0,0.24);text-align:center;color:#7dff7d;font-size:1.05rem;font-weight:700">game by @RobKaySF</div>' +
+        '<div style="padding:12px 16px;border:1px solid rgba(68,255,68,0.28);border-radius:4px;background:rgba(0,0,0,0.24);text-align:center;color:#7dff7d;font-size:1.05rem;font-weight:700">music by @SynthR</div>' +
+        '<div style="padding:12px 16px;border:1px solid rgba(68,255,68,0.28);border-radius:4px;background:rgba(0,0,0,0.24);text-align:center;color:#7dff7d;font-size:1.05rem;font-weight:700">published by @Y8.com</div>' +
+      '</div>'
+    );
+  }
+
+  function renderCalibrationPanel() {
+    var list = document.getElementById('calibration-list');
+    if (!list) return;
+    list.innerHTML = CALIBRATABLE_BUTTON_KEYS.map(function (key) {
+      var label = key === 'again' ? 'Again / Retry' : key;
+      var point = GAME_BTNS[key];
+      var rowClass = calibrationState.armedKey === key ? 'calibration-row is-armed' : 'calibration-row';
+      return '' +
+        '<div class="' + rowClass + '">' +
+          '<div>' +
+            '<div class="calibration-name">' + label + '</div>' +
+            '<div class="calibration-coords">' + formatCalibrationPoint(point) + '</div>' +
+          '</div>' +
+          '<button class="calibration-btn" data-calibration-arm="' + key + '" type="button">' +
+            (calibrationState.armedKey === key ? 'Armed' : 'Capture') +
+          '</button>' +
+          '<button class="calibration-btn secondary" data-calibration-reset="' + key + '" type="button">Reset</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function armCalibration(buttonKey) {
+    calibrationState.armedKey = buttonKey;
+    renderCalibrationPanel();
+    setCalibrationStatus('Armed: click the ' + buttonKey.toUpperCase() + ' button in the Unity canvas.');
+    showToast('Calibration armed for ' + buttonKey.toUpperCase(), 1800);
+  }
+
+  function closeCalibrationStudio() {
+    calibrationState.active = false;
+    calibrationState.armedKey = null;
+    renderCalibrationPanel();
+    var panel = document.getElementById('calibration-panel');
+    if (panel) {
+      panel.classList.remove('visible');
+      panel.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('menu-overlay').classList.remove('hidden');
+    document.getElementById('gameContainer').classList.add('canvas-visible');
+    setMenuDispatchState(false, '');
+    setSpeMenuButtonVisible(false);
+    setBridgeView('premium-menu', 'close calibration');
+    setCalibrationStatus('Open the title menu, then arm Play.');
+  }
+
+  function openCalibrationStudio() {
+    if (!gameLoaded) {
+      showToast('Wait for the game to finish loading first', 2200);
+      return;
+    }
+    calibrationState.active = true;
+    calibrationState.armedKey = null;
+    var panel = document.getElementById('calibration-panel');
+    if (panel) {
+      panel.classList.add('visible');
+      panel.setAttribute('aria-hidden', 'false');
+    }
+    document.getElementById('gameContainer').classList.add('canvas-visible');
+    document.getElementById('menu-overlay').classList.add('hidden');
+    closeModal();
+    setSpeMenuButtonVisible(false);
+    setBridgeView('calibration', 'open studio');
+    setCalibrationStatus('Open the Unity title menu and arm Play to capture.');
+    renderCalibrationPanel();
+    focusGameCanvas();
+    showToast('Calibration studio opened', 1600);
+  }
+
+  function handleCalibrationCanvasClick(event) {
+    if (!calibrationState.active || !calibrationState.armedKey) return;
+    var canvas = document.querySelector('#gameContainer canvas');
+    if (!canvas || event.currentTarget !== canvas) return;
+    var r = canvas.getBoundingClientRect();
+    var nx = clampUnitInterval((event.clientX - r.left) / r.width);
+    var ny = clampUnitInterval((event.clientY - r.top) / r.height);
+    GAME_BTNS[calibrationState.armedKey].x = Number(nx.toFixed(4));
+    GAME_BTNS[calibrationState.armedKey].y = Number(ny.toFixed(4));
+    saveButtonOverrides();
+    setCalibrationStatus('Saved ' + calibrationState.armedKey.toUpperCase() + ' at ' + formatCalibrationPoint(GAME_BTNS[calibrationState.armedKey]) + '.');
+    showToast('Saved ' + calibrationState.armedKey.toUpperCase() + ' calibration', 1800);
+    calibrationState.armedKey = null;
+    renderCalibrationPanel();
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
   // ── Sound state (persisted via localStorage) ──────────────────────────────
   var soundOn = localStorage.getItem('slope_sound') !== 'off';
 
@@ -1275,12 +2262,9 @@
   }
 
   function applySoundState(silent) {
-    // SoundButtonHandler (IL2CPP-preserved) on the SoundButton GameObject.
-    // OnClick() toggles state; individual SoundOn/SoundOff are direct setters.
-    sendGameMessage('SoundButton', 'OnClick');
+    // SoundButtonHandler exposes direct setters, which are more reliable than
+    // toggling blindly or clicking the canvas button by coordinates.
     sendGameMessage('SoundButton', soundOn ? 'SoundOn' : 'SoundOff');
-    // Also try clicking the Canvas UI sound button by position (exact coords)
-    if (gameLoaded) clickCanvas(GAME_BTNS.sound.x, GAME_BTNS.sound.y, 'sound');
     updateSoundIcon();
     if (!silent) showToast('Sound: ' + (soundOn ? 'ON' : 'OFF'));
     localStorage.setItem('slope_sound', soundOn ? 'on' : 'off');
@@ -1294,6 +2278,7 @@
   window.onGameLoaded = function () {
     setTimeout(function () {
       gameLoaded = true;
+      setBridgeView('title-menu', 'runtime ready');
       if (pendingGameAction) {
         var fn = pendingGameAction;
         pendingGameAction = null;
@@ -1333,19 +2318,17 @@
     focusGameCanvas();
   }
 
-  function revealGameCanvas() {
+  function revealGameCanvas(nextView) {
     setMenuDispatchState(false, '');
     document.getElementById('menu-overlay').classList.add('hidden');
     document.getElementById('gameContainer').classList.add('canvas-visible');
     setSpeMenuButtonVisible(true);
     focusGameCanvas();
-  }
-
-  function clickMenuButton(menuButton) {
-    return clickCanvas(menuButton.x, menuButton.y, menuButton.label);
+    setBridgeView(nextView || 'game-canvas', 'canvas revealed');
   }
 
   function returnToPremiumMenu() {
+    setBridgeView('premium-menu', 'manual return');
     window.location.reload();
   }
 
@@ -1371,6 +2354,15 @@
     var preDelay = options.preDelay !== undefined ? options.preDelay : 160;
     var revealDelay = options.revealDelay !== undefined ? options.revealDelay : 320;
     var revealCanvas = options.revealCanvas !== false;
+    var nextView = options.nextView;
+
+    if (bridgeState.dispatchInProgress) {
+      showToast('Action already in progress', 1600);
+      return;
+    }
+
+    bridgeState.dispatchInProgress = true;
+    bridgeState.pendingAction = statusText;
 
     prepareGameInput(statusText);
 
@@ -1382,13 +2374,24 @@
         .then(function () {
           if (!revealCanvas) {
             setMenuDispatchState(false, '');
+            bridgeState.dispatchInProgress = false;
+            bridgeState.pendingAction = null;
+            if (nextView) setBridgeView(nextView, statusText);
             return;
           }
-          return wait(revealDelay).then(revealGameCanvas);
+          return wait(revealDelay).then(function () {
+            revealGameCanvas(nextView);
+            bridgeState.dispatchInProgress = false;
+            bridgeState.pendingAction = null;
+          });
         })
         .catch(function (err) {
           console.warn('[ACTION✗] ' + statusText + ' — ' + err.message);
           setMenuDispatchState(false, '');
+          bridgeState.dispatchInProgress = false;
+          bridgeState.pendingAction = null;
+          setBridgeView('title-menu', 'dispatch failed');
+          showToast('Unable to complete action', 2200);
         });
     }
 
@@ -1429,13 +2432,7 @@
   //   2. make the canvas focusable/visible underneath the mask
   //   3. clickCanvas() the in-game Play button, then reveal the game view
   document.querySelector('.btn-primary').addEventListener('click', function () {
-    dispatchGameAction({
-      statusText: 'STARTING RUN',
-      preDelay: 180,
-      revealDelay: 1050
-    }, function () {
-      return clickMenuButton({ x: GAME_BTNS.play.x, y: GAME_BTNS.play.y, label: 'play' });
-    });
+    triggerMenuAction('play');
   });
 
   // ── Guest panel → attempt auto-login, show info modal ─────────────────────
@@ -1452,42 +2449,16 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
   });
 
-  // ── LOGIN ──────────────────────────────────────────────────────────────
-  // The visible title-screen Login button is IMGUI. Route to the original
-  // Unity title-menu button rather than the bottom Idnet bar or speculative FSM events.
-  document.getElementById('btn-login').addEventListener('click', function () {
-    dispatchGameAction({
-      statusText: 'OPENING LOGIN',
-      preDelay: 180,
-      revealDelay: 520
-    }, function () {
-      return clickMenuButton({ x: GAME_BTNS.login.x, y: GAME_BTNS.login.y, label: 'login' });
-    });
-  });
-
   // ── LEADERBOARD ────────────────────────────────────────────────────────
-  // Use the original title-screen button. The direct SendMessage variants were
-  // landing on the wrong Unity screens.
+  // Route to the custom browser leaderboard instead of the preserved Idnet flow.
   document.getElementById('btn-leaderboard').addEventListener('click', function () {
-    dispatchGameAction({
-      statusText: 'OPENING LEADERBOARD',
-      preDelay: 180,
-      revealDelay: 520
-    }, function () {
-      return clickMenuButton({ x: GAME_BTNS.leaderboard.x, y: GAME_BTNS.leaderboard.y, label: 'leaderboard' });
-    });
+    triggerMenuAction('leaderboard');
   });
 
   // ── CREDITS ────────────────────────────────────────────────────────────
-  // Use the original title-screen Credits button instead of the promo screen.
+  // Open a dedicated Premium Edition credits menu in the HTML shell.
   document.getElementById('btn-credits').addEventListener('click', function () {
-    dispatchGameAction({
-      statusText: 'OPENING CREDITS',
-      preDelay: 180,
-      revealDelay: 520
-    }, function () {
-      return clickMenuButton({ x: GAME_BTNS.credits.x, y: GAME_BTNS.credits.y, label: 'credits' });
-    });
+    openCreditsMenu();
   });
 
   // ── SETTINGS → full settings modal ────────────────────────────────────────
@@ -1513,8 +2484,16 @@
             'letter-spacing:1.5px;cursor:pointer;border-radius:3px' +
           '">' + fsLabel + '</button>' +
         '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center">' +
+          '<span style="letter-spacing:2px;color:#b0d0b0">CALIBRATION</span>' +
+          '<button id="settings-calibration-toggle" type="button" style="' +
+            'background:transparent;border:1px solid #666;color:#aaa;' +
+            'padding:6px 20px;font-family:Rajdhani,sans-serif;font-size:14px;' +
+            'letter-spacing:1.5px;cursor:pointer;border-radius:3px' +
+          '">OPEN STUDIO</button>' +
+        '</div>' +
         '<div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:12px;font-size:13px;color:#555;letter-spacing:1px">' +
-          'Settings control sound and fullscreen only.' +
+          'Settings control sound, fullscreen, and click-action calibration.' +
         '</div>' +
       '</div>'
     );
@@ -1534,13 +2513,14 @@
       var sf = document.getElementById('settings-fs-toggle');
       if (sf) {
         sf.addEventListener('click', function () {
-          if (!document.fullscreenElement) {
-            document.querySelector('.game-container').requestFullscreen &&
-              document.querySelector('.game-container').requestFullscreen();
-          } else {
-            document.exitFullscreen && document.exitFullscreen();
-          }
+          setShellFullscreen(!isFullscreenActive());
           closeModal();
+        });
+      }
+      var sc = document.getElementById('settings-calibration-toggle');
+      if (sc) {
+        sc.addEventListener('click', function () {
+          openCalibrationStudio();
         });
       }
     }, 40);
@@ -1569,13 +2549,7 @@
 
   // ── Download App → original in-game promo/download screen ────────────────
   document.getElementById('btn-download').addEventListener('click', function () {
-    dispatchGameAction({
-      statusText: 'OPENING DOWNLOAD',
-      preDelay: 140,
-      revealDelay: 320
-    }, function () {
-      sendGameMessage('Canvas', 'ShowPromoScreen');
-    });
+    triggerMenuAction('download');
   });
 
   // ── More Games → Y8 homepage ──────────────────────────────────────────────
@@ -1584,6 +2558,30 @@
   });
   document.getElementById('btn-more-games').addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+  });
+
+  document.getElementById('calibration-list').addEventListener('click', function (e) {
+    var armKey = e.target.getAttribute('data-calibration-arm');
+    if (armKey) {
+      armCalibration(armKey);
+      return;
+    }
+    var resetKey = e.target.getAttribute('data-calibration-reset');
+    if (resetKey) {
+      resetButtonOverride(resetKey);
+      calibrationState.armedKey = null;
+      renderCalibrationPanel();
+      setCalibrationStatus('Reset ' + resetKey.toUpperCase() + ' to default estimate.');
+      showToast('Reset ' + resetKey.toUpperCase(), 1600);
+    }
+  });
+  document.getElementById('calibration-close').addEventListener('click', closeCalibrationStudio);
+  document.getElementById('calibration-reset-all').addEventListener('click', function () {
+    resetAllButtonOverrides();
+    calibrationState.armedKey = null;
+    renderCalibrationPanel();
+    setCalibrationStatus('All click calibrations reset to defaults.');
+    showToast('All calibrations reset', 1700);
   });
 
   document.getElementById('spe-menu-btn').addEventListener('click', returnToPremiumMenu);
@@ -1598,19 +2596,15 @@
   (function () {
     var btn = document.getElementById('expandBtn');
     var lbl = document.getElementById('expandLabel');
-    var gc  = document.querySelector('.game-container');
 
     function updateLabel() {
-      lbl.textContent = document.fullscreenElement ? 'Exit' : 'Expand';
-      btn.setAttribute('aria-label', document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen');
+      var active = isFullscreenActive();
+      lbl.textContent = active ? 'Exit' : 'Expand';
+      btn.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Enter fullscreen');
     }
 
     btn.addEventListener('click', function () {
-      if (!document.fullscreenElement) {
-        gc.requestFullscreen && gc.requestFullscreen();
-      } else {
-        document.exitFullscreen && document.exitFullscreen();
-      }
+      setShellFullscreen(!isFullscreenActive());
     });
 
     btn.addEventListener('keydown', function (e) {
@@ -1618,7 +2612,20 @@
     });
 
     document.addEventListener('fullscreenchange', updateLabel);
+    document.addEventListener('fullscreenchange', function () {
+      setTimeout(focusGameCanvas, 80);
+    });
   }());
+
+  window.addEventListener('load', function () {
+    renderCalibrationPanel();
+    var canvasWaiter = setInterval(function () {
+      var canvas = document.querySelector('#gameContainer canvas');
+      if (!canvas) return;
+      canvas.addEventListener('click', handleCalibrationCanvasClick, true);
+      clearInterval(canvasWaiter);
+    }, 250);
+  });
 </script>
 
 </body>

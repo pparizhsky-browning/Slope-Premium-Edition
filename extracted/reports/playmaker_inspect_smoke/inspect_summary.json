@@ -1,0 +1,124 @@
+{
+  "input": "extracted/data/data.unity3d",
+  "gameobjects": [
+    {
+      "name": "PlayMakerGUI",
+      "path_id": 62,
+      "components": [
+        {
+          "path_id": 102,
+          "type": "Transform",
+          "raw_file": "component_102_Transform.bin",
+          "raw_size": 68,
+          "readable": true,
+          "name": "<unnamed>",
+          "typetree_file": "component_102_Transform.json"
+        },
+        {
+          "path_id": 320,
+          "type": "MonoBehaviour",
+          "raw_file": "component_320_MonoBehaviour.bin",
+          "raw_size": 72,
+          "readable": false,
+          "read_error": "Expected to read 72 bytes, but only read 32 bytes",
+          "typetree_file": "component_320_MonoBehaviour.json"
+        }
+      ]
+    },
+    {
+      "name": "Canvas",
+      "path_id": 7,
+      "components": [
+        {
+          "path_id": 217,
+          "type": "RectTransform",
+          "raw_file": "component_217_RectTransform.bin",
+          "raw_size": 228,
+          "readable": true,
+          "name": "<unnamed>",
+          "typetree_file": "component_217_RectTransform.json"
+        },
+        {
+          "path_id": 188,
+          "type": "Canvas",
+          "raw_file": "component_188_Canvas.bin",
+          "raw_size": 55,
+          "readable": true,
+          "name": "<unnamed>",
+          "typetree_file": "component_188_Canvas.json"
+        },
+        {
+          "path_id": 245,
+          "type": "MonoBehaviour",
+          "raw_file": "component_245_MonoBehaviour.bin",
+          "raw_size": 76,
+          "readable": false,
+          "read_error": "Expected to read 76 bytes, but only read 32 bytes",
+          "typetree_file": "component_245_MonoBehaviour.json"
+        },
+        {
+          "path_id": 244,
+          "type": "MonoBehaviour",
+          "raw_file": "component_244_MonoBehaviour.bin",
+          "raw_size": 44,
+          "readable": false,
+          "read_error": "Expected to read 44 bytes, but only read 32 bytes",
+          "typetree_file": "component_244_MonoBehaviour.json"
+        },
+        {
+          "path_id": 246,
+          "type": "MonoBehaviour",
+          "raw_file": "component_246_MonoBehaviour.bin",
+          "raw_size": 80,
+          "readable": false,
+          "read_error": "Expected to read 80 bytes, but only read 32 bytes",
+          "typetree_file": "component_246_MonoBehaviour.json"
+        }
+      ]
+    },
+    {
+      "name": "Canvas",
+      "path_id": 3,
+      "components": [
+        {
+          "path_id": 38,
+          "type": "RectTransform",
+          "raw_file": "component_38_RectTransform.bin",
+          "raw_size": 204,
+          "readable": true,
+          "name": "<unnamed>",
+          "typetree_file": "component_38_RectTransform.json"
+        },
+        {
+          "path_id": 35,
+          "type": "Canvas",
+          "raw_file": "component_35_Canvas.bin",
+          "raw_size": 55,
+          "readable": true,
+          "name": "<unnamed>",
+          "typetree_file": "component_35_Canvas.json"
+        },
+        {
+          "path_id": 52,
+          "type": "MonoBehaviour",
+          "raw_file": "component_52_MonoBehaviour.bin",
+          "raw_size": 76,
+          "readable": false,
+          "read_error": "Expected to read 76 bytes, but only read 32 bytes",
+          "typetree_file": "component_52_MonoBehaviour.json"
+        },
+        {
+          "path_id": 51,
+          "type": "MonoBehaviour",
+          "raw_file": "component_51_MonoBehaviour.bin",
+          "raw_size": 44,
+          "readable": false,
+          "read_error": "Expected to read 44 bytes, but only read 32 bytes",
+          "typetree_file": "component_51_MonoBehaviour.json"
+        }
+      ]
+    }
+  ],
+  "components": [],
+  "missing_gameobjects": []
+}
